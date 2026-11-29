@@ -26,10 +26,6 @@ public class PageController {
         return "checkout";
     }
 
-    @GetMapping("/register")
-    public String register() {
-        return "register";
-    }
 
     @GetMapping("/orders")
     public String orders() {
