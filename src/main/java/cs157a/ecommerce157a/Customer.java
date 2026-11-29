@@ -4,6 +4,7 @@ public record Customer(
     Integer customerId,
     String firstName,
     String lastname,
+    String phone,
     String password,
     String email
 ){}
