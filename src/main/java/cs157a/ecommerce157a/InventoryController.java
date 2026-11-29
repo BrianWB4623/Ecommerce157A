@@ -33,6 +33,8 @@ public class InventoryController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void createInventory(@RequestBody Inventory inventory) {
+        ApiChecks.id(inventory.productId(), "productId");
+
         if (inventory.productId() == null) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST,
@@ -64,9 +66,10 @@ public class InventoryController {
     @PutMapping("/{productId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateQuantity(
-            @PathVariable("productId") Integer productId,
-            @RequestBody QuantityRequest request) {
+        @PathVariable("productId") Integer productId,
+        @RequestBody QuantityRequest request) {
 
+        ApiChecks.id(productId, "productId");
         validateQuantity(request.quantity());
 
         int updated = repository.updateQuantity(
@@ -83,11 +86,9 @@ public class InventoryController {
     }
 
     private void validateQuantity(Integer quantity) {
-        if (quantity == null || quantity < 0) {
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Quantity must be zero or greater"
-            );
-        }
+        ApiChecks.require(
+            quantity != null && quantity >= 0,
+    "Quantity must be zero or greater"
+        );
     }
 }

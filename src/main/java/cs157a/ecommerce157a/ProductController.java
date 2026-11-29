@@ -41,6 +41,11 @@ public class ProductController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void createProduct(@RequestBody CreateProductRequest request) {
+        ApiChecks.text(request.name(), "name", 256, true);
+        ApiChecks.text(request.manf(), "manf", 256, false);
+        ApiChecks.text(request.category(), "category", 64, false);
+        ApiChecks.money(request.price(), "price");
+
         Product product = new Product(
             null,
             request.name(),
@@ -57,12 +62,12 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(
         @PathVariable("id") Integer id) {
+            
+        int deleted = repository.deleteById(id);
 
-    int deleted = repository.deleteById(id);
-
-    if (deleted == 0) {
-        return ResponseEntity.notFound().build();
-    }
+        if (deleted == 0) {
+            return ResponseEntity.notFound().build();
+        }
 
     return ResponseEntity.noContent().build();
     }
