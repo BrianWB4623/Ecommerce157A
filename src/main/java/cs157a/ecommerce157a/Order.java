@@ -13,6 +13,6 @@ public record Order(
 
 enum Status{
     UNFULFILLED,
-    FULLFILLED,
+    FULLFILED,
     CANCELLED
 }
