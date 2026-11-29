@@ -59,7 +59,7 @@ h2 { font-family: "Space Grotesk", sans-serif; font-size: 2rem; letter-spacing: 
 .card-header p { color: var(--muted); font-size: .9rem; margin: 0 0 28px; }
 .login-form { display: flex; flex-direction: column; }
 label { font-size: .78rem; font-weight: 700; margin-bottom: 8px; }
-input[type="email"], input[type="password"] { background: #fbfbf9; border: 1px solid #e4e7e2; border-radius: 8px; color: var(--ink); font: inherit; font-size: .9rem; margin-bottom: 19px; outline: none; padding: 13px 14px; transition: border-color .2s, box-shadow .2s; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="password"] { background: #fbfbf9; border: 1px solid #e4e7e2; border-radius: 8px; color: var(--ink); font: inherit; font-size: .9rem; margin-bottom: 19px; outline: none; padding: 13px 14px; transition: border-color .2s, box-shadow .2s; }
 input:focus { border-color: var(--deep-sage); box-shadow: 0 0 0 3px rgba(63, 102, 87, .12); }
 .label-row { align-items: center; display: flex; justify-content: space-between; }
 .label-row a { color: var(--deep-sage); font-size: .75rem; margin-bottom: 8px; }

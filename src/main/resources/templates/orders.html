@@ -1,1 +1,90 @@
-<h1>Order History Page</h1>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order History | Speedwagon</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="page-shell">
+
+    <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span>Speedwagon</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/shop">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">Orders</a>
+            <a href="/create-account">Account</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+
+        <h1>Order <em>History</em></h1>
+    </section>
+
+    <section class="orders-section">
+
+        <p th:if="${#lists.isEmpty(orders)}">
+            You have not placed any orders yet.
+        </p>
+
+        <div class="order-list"
+             th:if="${not #lists.isEmpty(orders)}">
+
+            <article class="order-card"
+                     th:each="order : ${orders}">
+
+                <div class="order-header">
+                    <div>
+                        <span class="order-label">Order ID</span>
+                        <h2 th:text="${order.id}">
+                            Order ID
+                        </h2>
+                    </div>
+
+                    <span class="status"
+                          th:text="${order.status}">
+                        Pending
+                    </span>
+                </div>
+
+                <div class="order-information">
+                    <p>
+                        <strong>Order date:</strong>
+                        <span th:text="${order.orderDate}">
+                            Order date
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        $<span th:text="${order.total}">
+                            0.00
+                        </span>
+                    </p>
+                </div>
+
+                <a class="btn"
+                   th:href="@{/order-details(id=${order.id})}">
+                    View order details
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
