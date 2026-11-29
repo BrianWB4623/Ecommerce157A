@@ -1,1 +1,124 @@
-<h1>Cart Page</h1>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Speedwagon</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="page-shell">
+
+    <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span>Speedwagon</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/shop">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">Orders</a>
+            <a href="/create-account">Account</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+
+        <h1>Your <em>Cart</em></h1>
+    </section>
+
+    <section class="cart-card">
+
+        <p th:if="${#lists.isEmpty(cartItems)}">
+            Your cart is empty.
+        </p>
+
+        <div class="cart-items"
+             th:if="${not #lists.isEmpty(cartItems)}">
+
+            <article class="cart-item"
+                     th:each="item : ${cartItems}">
+
+                <div class="cart-item-image">
+                    Product Image
+                </div>
+
+                <div class="cart-item-info">
+                    <h2 th:text="${item.product.name}">
+                        Product name
+                    </h2>
+
+                    <p th:text="${item.product.description}">
+                        Product description
+                    </p>
+
+                    <span>
+                        $<span th:text="${item.product.price}">0.00</span>
+                        each
+                    </span>
+                </div>
+
+                <form class="quantity-form"
+                      action="/cart/update"
+                      method="post">
+
+                    <input type="hidden"
+                           name="productId"
+                           th:value="${item.product.id}">
+
+                    <label for="quantity">Quantity</label>
+
+                    <input id="quantity"
+                           name="quantity"
+                           type="number"
+                           min="1"
+                           th:value="${item.quantity}"
+                           required>
+
+                    <button type="submit" class="btn">
+                        Update
+                    </button>
+                </form>
+
+                <strong class="cart-item-total">
+                    $<span th:text="${item.subtotal}">0.00</span>
+                </strong>
+
+                <form action="/cart/remove"
+                      method="post">
+
+                    <input type="hidden"
+                           name="productId"
+                           th:value="${item.product.id}">
+
+                    <button type="submit" class="remove-button">
+                        Remove
+                    </button>
+                </form>
+
+            </article>
+
+            <div class="cart-summary">
+                <h2>Cart total</h2>
+
+                <strong>
+                    $<span th:text="${cartTotal}">0.00</span>
+                </strong>
+
+                <a class="btn" href="/checkout">
+                    Proceed to checkout
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
