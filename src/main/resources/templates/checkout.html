@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Speedwagon</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="page-shell">
+
+    <nav class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span>Speedwagon</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/shop">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">Orders</a>
+            <a href="/create-account">Account</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+        <h1>Check <em>Out</em></h1>
+    </section>
+
+    <section class="checkout-layout">
+
+        <div class="checkout-card">
+            <h2>Shipping Information</h2>
+
+            <form action="/checkout/place-order" method="post">
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input id="fullName"
+                           name="fullName"
+                           type="text"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input id="email"
+                           name="email"
+                           type="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street address</label>
+                    <input id="address"
+                           name="address"
+                           type="text"
+                           required>
+                </div>
+
+                <div class="checkout-row">
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input id="city"
+                               name="city"
+                               type="text"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input id="state"
+                               name="state"
+                               type="text"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zipCode">ZIP code</label>
+                        <input id="zipCode"
+                               name="zipCode"
+                               type="text"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Place order
+                </button>
+
+            </form>
+        </div>
+
+        <div class="checkout-card order-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-item"
+                 th:each="item : ${cartItems}">
+
+                <span>
+                    <span th:text="${item.product.name}">
+                        Product name
+                    </span>
+                    ×
+                    <span th:text="${item.quantity}">
+                        1
+                    </span>
+                </span>
+
+                <strong>
+                    $<span th:text="${item.subtotal}">
+                        0.00
+                    </span>
+                </strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span>$<span th:text="${subtotal}">0.00</span></span>
+            </div>
+
+            <div class="summary-line">
+                <span>Shipping</span>
+                <span>$<span th:text="${shipping}">0.00</span></span>
+            </div>
+
+            <div class="summary-line">
+                <span>Tax</span>
+                <span>$<span th:text="${tax}">0.00</span></span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong>$<span th:text="${total}">0.00</span></strong>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
