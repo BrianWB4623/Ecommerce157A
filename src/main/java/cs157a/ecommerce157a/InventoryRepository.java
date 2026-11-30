@@ -1,6 +1,7 @@
 package cs157a.ecommerce157a;
 
 import java.util.List;
+import java.util.Base64;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -24,6 +25,31 @@ public class InventoryRepository {
         );
     }
 
+    public List<InventoryItem> findAllForAdmin() {
+        return jdbc.query(
+            """
+            SELECT p.PRODUCT_ID, p.NAME, p.IMAGE,
+                   COALESCE(i.IN_STOCK_QUANTITY, 0) AS IN_STOCK_QUANTITY
+            FROM Products p
+            LEFT JOIN Inventory i ON i.PRODUCT_ID = p.PRODUCT_ID
+            ORDER BY p.NAME
+            """,
+            (rs, rowNum) -> {
+                byte[] image = rs.getBytes("IMAGE");
+                String imageDataUrl = image == null
+                    ? null
+                    : "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image);
+
+                return new InventoryItem(
+                    rs.getInt("PRODUCT_ID"),
+                    rs.getString("NAME"),
+                    rs.getInt("IN_STOCK_QUANTITY"),
+                    imageDataUrl
+                );
+            }
+        );
+    }
+
     public void insert(Inventory inventory) {
         jdbc.update(
             """
@@ -44,6 +70,18 @@ public class InventoryRepository {
             """,
             quantity,
             productId
+        );
+    }
+
+    public void saveQuantity(Integer productId, Integer quantity) {
+        jdbc.update(
+            """
+            INSERT INTO Inventory (PRODUCT_ID, IN_STOCK_QUANTITY)
+            VALUES (?, ?)
+            ON DUPLICATE KEY UPDATE IN_STOCK_QUANTITY = VALUES(IN_STOCK_QUANTITY)
+            """,
+            productId,
+            quantity
         );
     }
 }

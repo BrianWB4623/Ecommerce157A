@@ -32,6 +32,30 @@
         <h1>Manage <em>Inventory</em></h1>
     </section>
 
+    <section class="form-card inventory-form-card">
+        <h2>Add inventory</h2>
+        <form action="/admin/inventory/add" method="post">
+            <div class="form-group">
+                <label for="productId">Product</label>
+                <select id="productId" name="productId" required>
+                    <option value="">Select a product</option>
+                    <option th:each="product : ${products}"
+                            th:value="${product.productId}"
+                            th:text="${product.name}">
+                        Product name
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" name="quantity" type="number" min="0" required>
+            </div>
+
+            <button class="btn" type="submit">Add inventory</button>
+        </form>
+    </section>
+
     <section class="admin-table-section">
 
         <p th:if="${#lists.isEmpty(inventoryItems)}">
@@ -44,9 +68,9 @@
             <thead>
             <tr>
                 <th>Product ID</th>
+                <th>Image</th>
                 <th>Product Name</th>
                 <th>In-Stock Quantity</th>
-                <th>Update Quantity</th>
             </tr>
             </thead>
 
@@ -57,32 +81,20 @@
                     Product ID
                 </td>
 
+                <td>
+                    <img class="inventory-product-image"
+                         th:if="${item.imageDataUrl != null}"
+                         th:src="${item.imageDataUrl}"
+                         alt="Product image">
+                    <span th:if="${item.imageDataUrl == null}">No image</span>
+                </td>
+
                 <td th:text="${item.productName}">
                     Product name
                 </td>
 
                 <td th:text="${item.inStockQuantity}">
                     0
-                </td>
-
-                <td>
-                    <form action="/admin/inventory/update"
-                          method="post">
-
-                        <input type="hidden"
-                               name="productId"
-                               th:value="${item.productId}">
-
-                        <input type="number"
-                               name="inStockQuantity"
-                               min="0"
-                               th:value="${item.inStockQuantity}"
-                               required>
-
-                        <button type="submit" class="btn">
-                            Update
-                        </button>
-                    </form>
                 </td>
 
             </tr>

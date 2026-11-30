@@ -229,6 +229,15 @@ h1 em {
     margin-top: 0;
 }
 
+.inventory-product-image {
+    background: var(--sage);
+    border-radius: 8px;
+    display: block;
+    height: 58px;
+    object-fit: cover;
+    width: 58px;
+}
+
 @media (max-width: 800px) {
     .nav-links {
         gap: 12px;

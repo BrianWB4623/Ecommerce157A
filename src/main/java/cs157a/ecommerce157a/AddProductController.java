@@ -15,9 +15,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class AddProductController {
 
     private final ProductRepository productRepository;
+    private final InventoryRepository inventoryRepository;
 
-    public AddProductController(ProductRepository productRepository) {
+    public AddProductController(ProductRepository productRepository,
+            InventoryRepository inventoryRepository) {
         this.productRepository = productRepository;
+        this.inventoryRepository = inventoryRepository;
     }
 
     @GetMapping("/shop")
@@ -102,8 +105,28 @@ public class AddProductController {
     }
 
     @GetMapping("/admin/inventory")
-    public String adminInventory() {
+    public String adminInventory(Model model) {
+        model.addAttribute("inventoryItems", inventoryRepository.findAllForAdmin());
+        model.addAttribute("products", productRepository.findAll());
         return "admin-inventory";
+    }
+
+    @PostMapping("/admin/inventory/add")
+    public String addInventory(
+        @RequestParam Integer productId,
+        @RequestParam Integer quantity
+    ) {
+        inventoryRepository.saveQuantity(productId, quantity);
+        return "redirect:/admin/inventory";
+    }
+
+    @PostMapping("/admin/inventory/update")
+    public String updateInventory(
+        @RequestParam Integer productId,
+        @RequestParam Integer inStockQuantity
+    ) {
+        inventoryRepository.saveQuantity(productId, inStockQuantity);
+        return "redirect:/admin/inventory";
     }
 
 }
