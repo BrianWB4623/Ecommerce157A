@@ -17,11 +17,6 @@ public class PageController {
         this.inventoryRepository = inventoryRepository;
     }
 
-    @GetMapping("/checkout")
-    public String checkout() {
-        return "checkout";
-    }
-
     @GetMapping("/orders")
     public String orders() {
         return "orders";

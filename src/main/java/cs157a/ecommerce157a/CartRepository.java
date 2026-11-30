@@ -72,4 +72,8 @@ public class CartRepository {
             productId
         );
     }
+
+    public void clear(Integer customerId) {
+        jdbc.update("DELETE FROM CartItems WHERE CUSTOMER_ID = ?", customerId);
+    }
 }

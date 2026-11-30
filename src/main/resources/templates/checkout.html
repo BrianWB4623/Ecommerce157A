@@ -42,6 +42,8 @@
 
     <section class="checkout-layout">
 
+        <p class="form-message success" th:if="${orderMessage}" th:text="${orderMessage}"></p>
+
         <div class="checkout-card">
             <h2>Shipping Information</h2>
 
@@ -52,6 +54,7 @@
                     <input id="fullName"
                            name="fullName"
                            type="text"
+                           th:value="${customer.firstName + ' ' + customer.lastname}"
                            required>
                 </div>
 
@@ -60,6 +63,7 @@
                     <input id="email"
                            name="email"
                            type="email"
+                           th:value="${customer.email}"
                            required>
                 </div>
 
@@ -68,6 +72,7 @@
                     <input id="address"
                            name="address"
                            type="text"
+                           th:value="${shippingAddress != null ? shippingAddress.address1 : ''}"
                            required>
                 </div>
 
@@ -78,6 +83,7 @@
                         <input id="city"
                                name="city"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.city : ''}"
                                required>
                     </div>
 
@@ -86,6 +92,7 @@
                         <input id="state"
                                name="state"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.province : ''}"
                                required>
                     </div>
 
@@ -94,6 +101,7 @@
                         <input id="zipCode"
                                name="zipCode"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.zipCode : ''}"
                                required>
                     </div>
 
