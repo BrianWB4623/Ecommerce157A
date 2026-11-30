@@ -29,4 +29,14 @@ public class CustomerRepository {
 
             return count != null && count > 0;
     }
+
+    public boolean credentialsMatch(String email, String password) {
+        Integer count = jdbc.queryForObject(
+            "SELECT COUNT(*) FROM Customers WHERE EMAIL = ? AND PASSWORD = ?",
+            Integer.class,
+            email,
+            password);
+
+        return count != null && count > 0;
+    }
 }
