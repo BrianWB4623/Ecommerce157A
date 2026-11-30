@@ -58,7 +58,7 @@ public class EmployeeController {
         ApiChecks.text(request.email(), "email", 256, true);
         ApiChecks.money(request.salary(), "salary");
 
-        a employee = new a(
+        Employee employee = new Employee(
             null,
             request.firstName(),
             request.lastName(),

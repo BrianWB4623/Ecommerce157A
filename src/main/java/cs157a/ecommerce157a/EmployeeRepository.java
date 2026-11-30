@@ -61,7 +61,7 @@ public class EmployeeRepository {
         ).stream().findFirst();
     }
 
-    public int insert(a employee) {
+    public int insert(Employee employee) {
         GeneratedKeyHolder keys = new GeneratedKeyHolder();
 
         jdbc.update(connection -> {
