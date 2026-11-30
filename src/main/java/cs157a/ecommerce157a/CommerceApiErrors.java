@@ -2,6 +2,7 @@ package cs157a.ecommerce157a;
 
 import java.sql.SQLException;
 import java.util.Map;
+
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
@@ -10,8 +11,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice(assignableTypes = {OrderController.class, OrderDetailsController.class,
-    ReviewsController.class, ShippingController.class})
+@RestControllerAdvice(assignableTypes = {
+    OrderController.class,
+    OrderDetailsController.class,
+    ReviewsController.class,
+    ShippingController.class,
+    EmployeeController.class
+})
+
 public class CommerceApiErrors {
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<Map<String, String>> databaseError(DataAccessException error) {
