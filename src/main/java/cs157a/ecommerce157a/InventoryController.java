@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.server.ResponseStatusException;
 
-@RestController
-@RequestMapping("/inventory")
+@Controller
 public class InventoryController {
 
     private final InventoryRepository repository;
@@ -25,12 +25,14 @@ public class InventoryController {
         this.repository = repository;
     }
 
-    @GetMapping
+    @GetMapping("/inventory")
+    @ResponseBody
     public List<Inventory> getInventory() {
         return repository.findAll();
     }
 
-    @PostMapping
+    @PostMapping("/inventory")
+    @ResponseBody
     @ResponseStatus(HttpStatus.CREATED)
     public void createInventory(@RequestBody Inventory inventory) {
         ApiChecks.id(inventory.productId(), "productId");
@@ -63,7 +65,8 @@ public class InventoryController {
 
     public record QuantityRequest(Integer quantity) {}
 
-    @PutMapping("/{productId}")
+    @PutMapping("/inventory/{productId}")
+    @ResponseBody
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateQuantity(
         @PathVariable("productId") Integer productId,
@@ -90,5 +93,23 @@ public class InventoryController {
             quantity != null && quantity >= 0,
     "Quantity must be zero or greater"
         );
+    }
+
+    @PostMapping("/admin/inventory/add")
+    public String addInventory(
+        @RequestParam Integer productId,
+        @RequestParam Integer quantity
+    ) {
+        repository.saveQuantity(productId, quantity);
+        return "redirect:/admin/inventory";
+    }
+
+    @PostMapping("/admin/inventory/update")
+    public String updateInventoryPage(
+        @RequestParam Integer productId,
+        @RequestParam Integer inStockQuantity
+    ) {
+        repository.saveQuantity(productId, inStockQuantity);
+        return "redirect:/admin/inventory";
     }
 }

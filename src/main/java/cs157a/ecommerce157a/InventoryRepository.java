@@ -50,6 +50,12 @@ public class InventoryRepository {
         );
     }
 
+    public List<InventoryItem> findLowStockForAdmin() {
+        return findAllForAdmin().stream()
+            .filter(item -> item.inStockQuantity() <= 10)
+            .toList();
+    }
+
     public void insert(Inventory inventory) {
         jdbc.update(
             """

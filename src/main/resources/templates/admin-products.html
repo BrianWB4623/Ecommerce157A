@@ -38,6 +38,8 @@
 
     <section class="admin-table-section">
 
+        <p class="form-message" th:if="${deleteError}" th:text="${deleteError}"></p>
+
         <p th:if="${#lists.isEmpty(products)}">
             No products found.
         </p>

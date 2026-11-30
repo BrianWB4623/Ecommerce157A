@@ -72,6 +72,88 @@ a {
     color: var(--ink);
 }
 
+.account-menu {
+    position: relative;
+}
+
+.account-trigger {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: .9rem;
+    padding: 0;
+}
+
+.account-menu > a,
+.account-trigger {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.account-menu:hover > a,
+.account-menu:hover .account-trigger,
+.account-menu:focus-within > a {
+    color: var(--ink);
+}
+
+.account-dropdown {
+    background: var(--white);
+    border: 1px solid #e5e8e3;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(32, 37, 34, .12);
+    display: none;
+    min-width: 170px;
+    padding: 8px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 10;
+}
+
+.account-menu:hover .account-dropdown,
+.account-menu:focus-within .account-dropdown,
+.account-menu.open .account-dropdown {
+    display: grid;
+    gap: 2px;
+}
+
+.account-dropdown a {
+    border-radius: 6px;
+    color: var(--ink);
+    display: block;
+    font-size: .85rem;
+    padding: 9px 10px;
+    white-space: nowrap;
+}
+
+.account-dropdown a:hover {
+    background: var(--cream);
+}
+
+.account-dropdown form {
+    margin: 0;
+}
+
+.account-dropdown button {
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: var(--ink);
+    cursor: pointer;
+    display: block;
+    font: inherit;
+    font-size: .85rem;
+    padding: 9px 10px;
+    text-align: left;
+    width: 100%;
+}
+
+.account-dropdown button:hover {
+    background: var(--cream);
+}
+
 .page-heading {
     margin: 45px auto 35px;
     max-width: 1200px;
@@ -132,6 +214,13 @@ h1 em {
     height: 190px;
     justify-content: center;
     margin-bottom: 18px;
+}
+
+.product-image-content {
+    border-radius: 12px;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
 }
 
 .product-card h2 {

@@ -7,6 +7,7 @@
     <title>Order History | Speedwagon</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/account-menu.js}" defer></script>
 </head>
 <body>
 
@@ -22,7 +23,16 @@
             <a href="/shop">Shop</a>
             <a href="/cart">Cart</a>
             <a href="/orders">Orders</a>
-            <a href="/create-account">Account</a>
+            <div class="account-menu">
+                <button class="account-trigger" type="button" aria-expanded="false">Account</button>
+                <div class="account-dropdown">
+                    <a href="/account-details">Account details</a>
+                    <a href="/shipping-address">Shipping address</a>
+                    <form action="/logout" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </nav>
 
