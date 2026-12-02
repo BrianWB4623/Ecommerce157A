@@ -406,6 +406,41 @@ h1 em {
     margin-top: 25px;
 }
 
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.order-history-table {
+    background: var(--white);
+    border-collapse: collapse;
+    min-width: 620px;
+    width: 100%;
+}
+
+.order-history-table th,
+.order-history-table td {
+    border-bottom: 1px solid #e5e8e3;
+    padding: 16px 18px;
+    text-align: left;
+}
+
+.order-history-table th {
+    background: var(--sage);
+    color: var(--deep-sage);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.order-history-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.status {
+    color: var(--deep-sage);
+    font-weight: 700;
+}
+
 @media (max-width: 800px) {
     .details-layout {
         grid-template-columns: 1fr;

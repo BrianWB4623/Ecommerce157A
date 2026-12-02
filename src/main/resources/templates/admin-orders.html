@@ -39,13 +39,13 @@
             No orders found.
         </p>
 
-        <table class="admin-table"
+        <table class="order-history-table"
                th:if="${not #lists.isEmpty(orders)}">
 
             <thead>
             <tr>
                 <th>Order ID</th>
-                <th>Customer</th>
+                <th>Customer ID</th>
                 <th>Order Date</th>
                 <th>Total</th>
                 <th>Status</th>
@@ -56,24 +56,24 @@
             <tbody>
             <tr th:each="order : ${orders}">
 
-                <td th:text="${order.id}">
+                <td th:text="${order.orderId}">
                     Order ID
                 </td>
 
-                <td th:text="${order.customerName}">
-                    Customer name
+                <td th:text="${order.customerId}">
+                    Customer ID
                 </td>
 
-                <td th:text="${order.orderDate}">
+                <td th:text="${#temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')}">
                     Order date
                 </td>
 
                 <td>
-                    $<span th:text="${order.total}">0.00</span>
+                    $<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span>
                 </td>
 
-                <td th:text="${order.status}">
-                    Pending
+                <td th:text="${order.orderStatus}">
+                    PENDING
                 </td>
 
                 <td>
@@ -82,32 +82,22 @@
 
                         <input type="hidden"
                                name="orderId"
-                               th:value="${order.id}">
+                               th:value="${order.orderId}">
 
                         <select name="status">
                             <option value="PENDING"
-                                    th:selected="${order.status == 'PENDING'}">
+                                    th:selected="${order.orderStatus.toString() == 'PENDING'}">
                                 Pending
                             </option>
 
-                            <option value="PROCESSING"
-                                    th:selected="${order.status == 'PROCESSING'}">
-                                Processing
-                            </option>
-
                             <option value="SHIPPED"
-                                    th:selected="${order.status == 'SHIPPED'}">
+                                    th:selected="${order.orderStatus.toString() == 'SHIPPED'}">
                                 Shipped
                             </option>
 
                             <option value="COMPLETED"
-                                    th:selected="${order.status == 'COMPLETED'}">
+                                    th:selected="${order.orderStatus.toString() == 'COMPLETED'}">
                                 Completed
-                            </option>
-
-                            <option value="CANCELLED"
-                                    th:selected="${order.status == 'CANCELLED'}">
-                                Cancelled
                             </option>
                         </select>
 

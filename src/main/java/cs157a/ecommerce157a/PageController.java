@@ -4,21 +4,31 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class PageController {
 
     private final ProductRepository productRepository;
     private final InventoryRepository inventoryRepository;
+    private final OrderRepository orderRepository;
 
     public PageController(ProductRepository productRepository,
-            InventoryRepository inventoryRepository) {
+            InventoryRepository inventoryRepository,
+            OrderRepository orderRepository) {
         this.productRepository = productRepository;
         this.inventoryRepository = inventoryRepository;
+        this.orderRepository = orderRepository;
     }
 
     @GetMapping("/orders")
-    public String orders() {
+    public String orders(Model model, HttpSession session) {
+        Integer customerId = (Integer) session.getAttribute("customerId");
+        if (customerId == null) {
+            return "redirect:/";
+        }
+
+        model.addAttribute("orders", orderRepository.findByCustomerId(customerId));
         return "orders";
     }
 
@@ -44,7 +54,8 @@ public class PageController {
     }
 
     @GetMapping("/admin/orders")
-    public String adminOrders() {
+    public String adminOrders(Model model) {
+        model.addAttribute("orders", orderRepository.findAll());
         return "admin-orders";
     }
 

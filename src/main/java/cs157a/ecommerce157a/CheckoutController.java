@@ -86,7 +86,7 @@ public class CheckoutController {
             shippingId,
             LocalDateTime.now(),
             total,
-            Status.UNFULFILLED
+            Status.PENDING
         ));
 
         for (CartItem item : cartItems) {

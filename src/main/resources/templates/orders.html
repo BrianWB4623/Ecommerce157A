@@ -47,49 +47,31 @@
             You have not placed any orders yet.
         </p>
 
-        <div class="order-list"
-             th:if="${not #lists.isEmpty(orders)}">
-
-            <article class="order-card"
-                     th:each="order : ${orders}">
-
-                <div class="order-header">
-                    <div>
-                        <span class="order-label">Order ID</span>
-                        <h2 th:text="${order.id}">
-                            Order ID
-                        </h2>
-                    </div>
-
-                    <span class="status"
-                          th:text="${order.status}">
-                        Pending
-                    </span>
-                </div>
-
-                <div class="order-information">
-                    <p>
-                        <strong>Order date:</strong>
-                        <span th:text="${order.orderDate}">
-                            Order date
-                        </span>
-                    </p>
-
-                    <p>
-                        <strong>Total:</strong>
-                        $<span th:text="${order.total}">
-                            0.00
-                        </span>
-                    </p>
-                </div>
-
-                <a class="btn"
-                   th:href="@{/order-details(id=${order.id})}">
-                    View order details
-                </a>
-
-            </article>
-
+        <div class="table-wrapper" th:if="${not #lists.isEmpty(orders)}">
+            <table class="order-history-table">
+                <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.orderId}">1</td>
+                    <td th:text="${#temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')}">
+                        Jan 1, 2026 12:00 PM
+                    </td>
+                    <td th:text="|$${#numbers.formatDecimal(order.totalAmount, 1, 2)}|">
+                        $0.00
+                    </td>
+                    <td>
+                        <span class="status" th:text="${order.orderStatus}">PENDING</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         </div>
 
     </section>

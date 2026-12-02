@@ -12,7 +12,7 @@ public record Order(
 ){}
 
 enum Status{
-    UNFULFILLED,
-    FULLFILED,
-    CANCELLED
+    PENDING,
+    SHIPPED,
+    COMPLETED
 }

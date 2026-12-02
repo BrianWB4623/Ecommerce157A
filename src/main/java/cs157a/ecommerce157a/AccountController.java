@@ -49,7 +49,6 @@ public class AccountController {
 
             model.addAttribute("accountMessage", "Account created successfully.");
             return "create-account";
-        
         }
     }
 

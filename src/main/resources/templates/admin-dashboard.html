@@ -75,7 +75,7 @@
             No products are currently low in stock.
         </p>
 
-        <table class="admin-table"
+        <table class="order-history-table"
                th:if="${not #lists.isEmpty(lowStockItems)}">
             <thead>
             <tr>
@@ -110,7 +110,7 @@
             No recent orders found.
         </p>
 
-        <table class="admin-table"
+        <table class="order-history-table"
                th:if="${not #lists.isEmpty(recentOrders)}">
             <thead>
             <tr>
