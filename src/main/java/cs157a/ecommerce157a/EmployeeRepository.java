@@ -61,6 +61,15 @@ public class EmployeeRepository {
         ).stream().findFirst();
     }
 
+    public Optional<Integer> findEmployeeId(String email, String password) {
+        return jdbc.query(
+            "SELECT EMPLOYEE_ID FROM Employee WHERE EMAIL = ? AND PASSWORD = ?",
+            (rs, rowNum) -> rs.getInt("EMPLOYEE_ID"),
+            email,
+            password
+        ).stream().findFirst();
+    }
+
     public int insert(Employee employee) {
         GeneratedKeyHolder keys = new GeneratedKeyHolder();
 
