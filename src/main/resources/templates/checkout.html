@@ -7,6 +7,7 @@
     <title>Checkout | Speedwagon</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/account-menu.js}" defer></script>
 </head>
 <body>
 
@@ -22,7 +23,16 @@
             <a href="/shop">Shop</a>
             <a href="/cart">Cart</a>
             <a href="/orders">Orders</a>
-            <a href="/create-account">Account</a>
+            <div class="account-menu">
+                <button class="account-trigger" type="button" aria-expanded="false">Account</button>
+                <div class="account-dropdown">
+                    <a href="/account-details">Account details</a>
+                    <a href="/shipping-address">Shipping address</a>
+                    <form action="/logout" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -31,6 +41,9 @@
     </section>
 
     <section class="checkout-layout">
+
+        <p class="form-message success" th:if="${orderMessage}" th:text="${orderMessage}"></p>
+        <p class="form-message" th:if="${stockMessage}" th:text="${stockMessage}"></p>
 
         <div class="checkout-card">
             <h2>Shipping Information</h2>
@@ -42,6 +55,7 @@
                     <input id="fullName"
                            name="fullName"
                            type="text"
+                           th:value="${customer.firstName + ' ' + customer.lastname}"
                            required>
                 </div>
 
@@ -50,6 +64,7 @@
                     <input id="email"
                            name="email"
                            type="email"
+                           th:value="${customer.email}"
                            required>
                 </div>
 
@@ -58,6 +73,7 @@
                     <input id="address"
                            name="address"
                            type="text"
+                           th:value="${shippingAddress != null ? shippingAddress.address1 : ''}"
                            required>
                 </div>
 
@@ -68,6 +84,7 @@
                         <input id="city"
                                name="city"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.city : ''}"
                                required>
                     </div>
 
@@ -76,6 +93,7 @@
                         <input id="state"
                                name="state"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.province : ''}"
                                required>
                     </div>
 
@@ -84,6 +102,7 @@
                         <input id="zipCode"
                                name="zipCode"
                                type="text"
+                               th:value="${shippingAddress != null ? shippingAddress.zipCode : ''}"
                                required>
                     </div>
 

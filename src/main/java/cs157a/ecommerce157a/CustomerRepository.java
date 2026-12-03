@@ -1,5 +1,7 @@
 package cs157a.ecommerce157a;
 
+import java.util.Optional;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -38,5 +40,41 @@ public class CustomerRepository {
             password);
 
         return count != null && count > 0;
+    }
+
+    public Optional<Integer> findCustomerId(String email, String password) {
+        return jdbc.query(
+            "SELECT CUSTOMER_ID FROM Customers WHERE EMAIL = ? AND PASSWORD = ?",
+            (rs, rowNum) -> rs.getInt("CUSTOMER_ID"),
+            email,
+            password
+        ).stream().findFirst();
+    }
+
+    public Optional<Customer> findById(Integer customerId) {
+        return jdbc.query(
+            "SELECT CUSTOMER_ID, FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL FROM Customers WHERE CUSTOMER_ID = ?",
+            (rs, rowNum) -> new Customer(
+                rs.getInt("CUSTOMER_ID"),
+                rs.getString("FIRST_NAME"),
+                rs.getString("LAST_NAME"),
+                rs.getString("PHONE"),
+                rs.getString("PASSWORD"),
+                rs.getString("EMAIL")
+            ),
+            customerId
+        ).stream().findFirst();
+    }
+
+    public void updateProfile(Integer customerId, String firstName, String lastName,
+            String phone, String email) {
+        jdbc.update(
+            "UPDATE Customers SET FIRST_NAME = ?, LAST_NAME = ?, PHONE = ?, EMAIL = ? WHERE CUSTOMER_ID = ?",
+            firstName,
+            lastName,
+            phone,
+            email,
+            customerId
+        );
     }
 }

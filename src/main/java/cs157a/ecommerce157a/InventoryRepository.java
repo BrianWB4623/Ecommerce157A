@@ -2,6 +2,7 @@ package cs157a.ecommerce157a;
 
 import java.util.List;
 import java.util.Base64;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -23,6 +24,14 @@ public class InventoryRepository {
                 rs.getInt("IN_STOCK_QUANTITY")
             )
         );
+    }
+
+    public Optional<Integer> findQuantityByProductId(Integer productId) {
+        return jdbc.query(
+            "SELECT IN_STOCK_QUANTITY FROM Inventory WHERE PRODUCT_ID = ?",
+            (rs, rowNum) -> rs.getInt("IN_STOCK_QUANTITY"),
+            productId
+        ).stream().findFirst();
     }
 
     public List<InventoryItem> findAllForAdmin() {
@@ -48,6 +57,12 @@ public class InventoryRepository {
                 );
             }
         );
+    }
+
+    public List<InventoryItem> findLowStockForAdmin() {
+        return findAllForAdmin().stream()
+            .filter(item -> item.inStockQuantity() <= 10)
+            .toList();
     }
 
     public void insert(Inventory inventory) {

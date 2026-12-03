@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | Speedwagon</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page-shell">
+    <nav class="topbar" aria-label="Admin navigation">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span>Speedwagon</span>
+        </a>
+        <div class="nav-links">
+            <a href="/shop">Shop</a>
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/products">Products</a>
+            <a href="/admin/orders">Orders</a>
+            <a href="/admin/inventory">Inventory</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+        <p class="eyebrow">Product management</p>
+        <h1>Edit <em>product.</em></h1>
+        <p class="intro">Update the product details shown to customers.</p>
+    </section>
+
+    <section class="form-card">
+        <form action="/admin/products/edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="productId" th:value="${product.productId}">
+
+            <div class="form-group">
+                <label for="name">Product name</label>
+                <input id="name" name="name" type="text" maxlength="256"
+                       th:value="${product.name}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="manf">Manufacturer</label>
+                <input id="manf" name="manf" type="text" maxlength="256"
+                       th:value="${product.manf}">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input id="category" name="category" type="text" maxlength="64"
+                       th:value="${product.category}">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="6"
+                          th:text="${product.description}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Replace product image</label>
+                <input id="image" name="image" type="file" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="0" step="0.01"
+                       th:value="${product.price}" required>
+            </div>
+
+            <p class="form-message"
+               th:classappend="${productMessage != null and productMessage.startsWith('Product successfully')} ? ' success' : ''"
+               th:if="${productMessage}"
+               th:text="${productMessage}"></p>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Update product</button>
+                <a class="back-link" href="/admin/products">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

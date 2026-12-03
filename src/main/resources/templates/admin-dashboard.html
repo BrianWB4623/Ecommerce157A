@@ -31,23 +31,22 @@
 
     <section class="admin-stats">
         <div class="stat-card">
-            <span>Total Products</span>
-            <strong th:text="${totalProducts}">0</strong>
+            <span>Total Products: <strong th:text="${totalProducts}">0</strong></span>
         </div>
 
         <div class="stat-card">
-            <span>Pending Orders</span>
+            <span>Pending Orders: </span>
             <strong th:text="${pendingOrders}">0</strong>
         </div>
 
         <div class="stat-card">
-            <span>Low Stock Items</span>
-            <strong th:text="${lowStockItems}">0</strong>
+            <span>Low Stock Items: </span>
+            <strong th:text="${#lists.size(lowStockItems)}">0</strong>
         </div>
 
         <div class="stat-card">
             <span>Total Revenue</span>
-            <strong>$<span th:text="${totalRevenue}">0.00</span></strong>
+            <strong>$<span th:text="${#numbers.formatDecimal(totalRevenue, 1, 2)}">0.00</span></strong>
         </div>
     </section>
 
@@ -70,18 +69,54 @@
     </section>
 
     <section class="admin-table-section">
+        <h2>Low Stock Items</h2>
+
+        <p th:if="${#lists.isEmpty(lowStockItems)}">
+            No products are currently low in stock.
+        </p>
+
+        <table class="order-history-table"
+               th:if="${not #lists.isEmpty(lowStockItems)}">
+            <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>In-Stock Quantity</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item : ${lowStockItems}">
+                <td th:text="${item.productId}">Product ID</td>
+                <td>
+                    <img class="inventory-product-image"
+                         th:if="${item.imageDataUrl != null}"
+                         th:src="${item.imageDataUrl}"
+                         alt="Product image">
+                    <span th:if="${item.imageDataUrl == null}">No image</span>
+                </td>
+                <td th:text="${item.productName}">Product name</td>
+                <td th:text="${item.inStockQuantity}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="admin-table-section">
         <h2>Recent Orders</h2>
 
         <p th:if="${#lists.isEmpty(recentOrders)}">
             No recent orders found.
         </p>
 
-        <table class="admin-table"
+        <table class="order-history-table"
                th:if="${not #lists.isEmpty(recentOrders)}">
             <thead>
             <tr>
                 <th>Order ID</th>
-                <th>Customer</th>
+                <th>Customer ID</th>
+                <th>Order Date</th>
                 <th>Status</th>
                 <th>Total</th>
             </tr>
@@ -89,10 +124,11 @@
 
             <tbody>
             <tr th:each="order : ${recentOrders}">
-                <td th:text="${order.id}">Order ID</td>
-                <td th:text="${order.customerName}">Customer</td>
-                <td th:text="${order.status}">Pending</td>
-                <td>$<span th:text="${order.total}">0.00</span></td>
+                <td th:text="${order.orderId}">Order ID</td>
+                <td th:text="${order.customerId}">Customer ID</td>
+                <td th:text="${#temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')}">Order date</td>
+                <td th:text="${order.orderStatus}">PENDING</td>
+                <td>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></td>
             </tr>
             </tbody>
         </table>

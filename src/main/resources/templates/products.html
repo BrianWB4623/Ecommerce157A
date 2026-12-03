@@ -7,6 +7,7 @@
     <title>Shop | Speedwagon</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/account-menu.js}" defer></script>
 </head>
 <body>
 
@@ -22,7 +23,16 @@
             <a href="/shop">Shop</a>
             <a href="/cart">Cart</a>
             <a href="/orders">Orders</a>
-            <a href="/create-account">Account</a>
+            <div class="account-menu">
+                <button class="account-trigger" type="button" aria-expanded="false">Account</button>
+                <div class="account-dropdown">
+                    <a href="/account-details">Account details</a>
+                    <a href="/shipping-address">Shipping address</a>
+                    <form action="/logout" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -41,12 +51,22 @@
         <article class="product-card" th:each="product : ${products}">
 
             <div class="product-image">
-                Product Image
+                <img class="product-image-content"
+                     th:if="${product.imageDataUrl != null}"
+                     th:src="${product.imageDataUrl}"
+                     th:alt="${product.name}">
+                <span th:if="${product.imageDataUrl == null}">No image</span>
             </div>
 
             <h2 th:text="${product.name}">
                 Product name
             </h2>
+
+            <p class="product-manufacturer"
+               th:if="${product.manf != null}"
+               th:text="|Manufacturer: ${product.manf}|">
+                Manufacturer
+            </p>
 
             <p th:text="${product.description}">
                 Product description
@@ -55,6 +75,17 @@
             <strong class="product-price">
                 $<span th:text="${product.price}">0.00</span>
             </strong>
+
+            <p class="low-stock-message"
+               th:if="${product.stockQuantity == 0}">
+                Out of stock
+            </p>
+
+            <p class="low-stock-message"
+               th:if="${product.stockQuantity > 0 and product.stockQuantity <= 10}"
+               th:text="|Low stock: ${product.stockQuantity} left|">
+                Low stock: 1 left
+            </p>
 
             <a class="btn"
                th:href="@{/product-details(id=${product.productId})}">

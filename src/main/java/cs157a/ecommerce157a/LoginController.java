@@ -5,6 +5,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class LoginController {
 
@@ -17,8 +19,11 @@ public class LoginController {
     @PostMapping("/login")
     public String login(@RequestParam String email,
             @RequestParam String password,
-            Model model) {
-        if (customerRepository.credentialsMatch(email, password)) {
+            Model model,
+            HttpSession session) {
+        var customerId = customerRepository.findCustomerId(email, password);
+        if (customerId.isPresent()) {
+            session.setAttribute("customerId", customerId.get());
             return "redirect:/shop";
         }
 

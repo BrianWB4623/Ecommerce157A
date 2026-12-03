@@ -47,4 +47,35 @@ public class ShippingRepository {
         }, keys);
         return java.util.Objects.requireNonNull(keys.getKey()).intValue();
     }
+
+    public java.util.Optional<Shipping> findByCustomerId(Integer customerId) {
+        return jdbc.query(
+            "SELECT SHIPPING_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE FROM Shipping WHERE CUSTOMER_ID = ?",
+            MAPPER,
+            customerId
+        ).stream().findFirst();
+    }
+
+    public void saveForCustomer(Integer customerId, Shipping value) {
+        jdbc.update(
+            """
+            INSERT INTO Shipping (CUSTOMER_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE
+                ADDRESS_1 = VALUES(ADDRESS_1),
+                ADDRESS_2 = VALUES(ADDRESS_2),
+                CITY = VALUES(CITY),
+                PROVINCE = VALUES(PROVINCE),
+                COUNTRY = VALUES(COUNTRY),
+                ZIP_CODE = VALUES(ZIP_CODE)
+            """,
+            customerId,
+            value.address1(),
+            value.address2(),
+            value.city(),
+            value.province(),
+            value.country(),
+            value.zipCode()
+        );
+    }
 }
