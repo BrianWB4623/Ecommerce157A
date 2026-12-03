@@ -245,6 +245,13 @@ h1 em {
     margin: 15px 0;
 }
 
+.low-stock-message {
+    color: var(--coral);
+    font-size: .85rem;
+    font-weight: 700;
+    margin: -5px 0 15px;
+}
+
 .btn {
     appearance: none;
     background: var(--deep-sage);
@@ -366,6 +373,13 @@ h1 em {
     justify-content: center;
 }
 
+.details-image-content {
+    border-radius: 18px;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
 .details-card {
     background: var(--white);
     border: 1px solid #e5e8e3;
@@ -387,6 +401,13 @@ h1 em {
     display: block;
     font-size: 1.5rem;
     margin: 25px 0;
+}
+
+.detail-stock {
+    color: var(--deep-sage);
+    font-size: .9rem;
+    font-weight: 700;
+    margin: -12px 0 25px;
 }
 
 .cart-form {

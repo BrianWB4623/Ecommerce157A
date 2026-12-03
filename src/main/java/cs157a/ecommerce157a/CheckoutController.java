@@ -18,17 +18,20 @@ public class CheckoutController {
     private final CustomerRepository customerRepository;
     private final ShippingRepository shippingRepository;
     private final CartRepository cartRepository;
+    private final InventoryRepository inventoryRepository;
     private final OrderRepository orderRepository;
     private final OrderDetailsRepository orderDetailsRepository;
 
     public CheckoutController(CustomerRepository customerRepository,
             ShippingRepository shippingRepository,
             CartRepository cartRepository,
+            InventoryRepository inventoryRepository,
             OrderRepository orderRepository,
             OrderDetailsRepository orderDetailsRepository) {
         this.customerRepository = customerRepository;
         this.shippingRepository = shippingRepository;
         this.cartRepository = cartRepository;
+        this.inventoryRepository = inventoryRepository;
         this.orderRepository = orderRepository;
         this.orderDetailsRepository = orderDetailsRepository;
     }
@@ -71,6 +74,26 @@ public class CheckoutController {
         var cartItems = cartRepository.findByCustomerId(customerId);
         if (cartItems.isEmpty()) return "redirect:/cart";
 
+        for (CartItem item : cartItems) {
+            int stockQuantity = inventoryRepository
+                .findQuantityByProductId(item.product().productId())
+                .orElse(0);
+            if (stockQuantity < item.quantity()) {
+                model.addAttribute(
+                    "stockMessage",
+                    "Not enough stock for " + item.product().name()
+                        + ". Only " + stockQuantity + " left."
+                );
+                populateCheckoutModel(
+                    model,
+                    customerId,
+                    cartItems,
+                    shippingRepository.findByCustomerId(customerId).orElse(null)
+                );
+                return "checkout";
+            }
+        }
+
         shippingRepository.saveForCustomer(customerId,
             new Shipping(null, address, null, city, state, "United States", zipCode));
         Integer shippingId = shippingRepository.findByCustomerId(customerId)
@@ -100,13 +123,27 @@ public class CheckoutController {
 
         cartRepository.clear(customerId);
         model.addAttribute("orderMessage", "Order #" + orderId + " placed successfully.");
-        model.addAttribute("cartItems", List.of());
-        model.addAttribute("subtotal", BigDecimal.ZERO);
+        populateCheckoutModel(model, customerId, List.of(),
+            shippingRepository.findByCustomerId(customerId).orElse(null));
+        return "checkout";
+    }
+
+    private void populateCheckoutModel(
+        Model model,
+        Integer customerId,
+        List<CartItem> cartItems,
+        Shipping shippingAddress
+    ) {
+        BigDecimal subtotal = cartItems.stream()
+            .map(CartItem::subtotal)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        model.addAttribute("customer", customerRepository.findById(customerId).orElse(null));
+        model.addAttribute("shippingAddress", shippingAddress);
+        model.addAttribute("cartItems", cartItems);
+        model.addAttribute("subtotal", subtotal);
         model.addAttribute("shipping", BigDecimal.ZERO);
         model.addAttribute("tax", BigDecimal.ZERO);
-        model.addAttribute("total", BigDecimal.ZERO);
-        model.addAttribute("customer", customerRepository.findById(customerId).orElse(null));
-        model.addAttribute("shippingAddress", shippingRepository.findByCustomerId(customerId).orElse(null));
-        return "checkout";
+        model.addAttribute("total", subtotal);
     }
 }

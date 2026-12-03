@@ -3,6 +3,8 @@ package cs157a.ecommerce157a;
 import java.math.BigDecimal;
 import java.util.Base64;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -22,9 +24,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class ProductController {
 
     private final ProductRepository repository;
+    private final InventoryRepository inventoryRepository;
 
-    public ProductController(ProductRepository repository) {
+    public ProductController(ProductRepository repository,
+            InventoryRepository inventoryRepository) {
         this.repository = repository;
+        this.inventoryRepository = inventoryRepository;
     }
 
     public record CreateProductRequest(
@@ -44,6 +49,9 @@ public class ProductController {
 
     @GetMapping("/shop")
     public String products(Model model) {
+        Map<Integer, Integer> stockByProductId = inventoryRepository.findAll().stream()
+            .collect(Collectors.toMap(Inventory::productId, Inventory::quantity));
+
         model.addAttribute("products", repository.findAll().stream()
             .map(product -> {
                 byte[] image = product.image();
@@ -54,9 +62,11 @@ public class ProductController {
                 return new ShopProduct(
                     product.productId(),
                     product.name(),
+                    product.manf(),
                     product.description(),
                     product.price(),
-                    imageDataUrl
+                    imageDataUrl,
+                    stockByProductId.getOrDefault(product.productId(), 0)
                 );
             })
             .toList());
@@ -68,6 +78,17 @@ public class ProductController {
         return repository.findById(id)
             .map(product -> {
                 model.addAttribute("product", product);
+                model.addAttribute(
+                    "stockQuantity",
+                    inventoryRepository.findQuantityByProductId(product.productId()).orElse(0)
+                );
+                byte[] image = product.image();
+                model.addAttribute(
+                    "productImageDataUrl",
+                    image == null
+                        ? null
+                        : "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image)
+                );
                 return "product-details";
             })
             .orElse("redirect:/shop");

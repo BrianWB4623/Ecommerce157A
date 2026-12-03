@@ -5,7 +5,9 @@ import java.math.BigDecimal;
 public record ShopProduct(
     Integer productId,
     String name,
+    String manf,
     String description,
     BigDecimal price,
-    String imageDataUrl
+    String imageDataUrl,
+    Integer stockQuantity
 ) {}

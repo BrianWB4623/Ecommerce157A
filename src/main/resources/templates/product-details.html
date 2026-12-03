@@ -38,7 +38,11 @@
     <section class="details-layout">
 
         <div class="details-image">
-            Product Image
+            <img class="details-image-content"
+                 th:if="${productImageDataUrl != null}"
+                 th:src="${productImageDataUrl}"
+                 th:alt="${product.name}">
+            <span th:if="${productImageDataUrl == null}">No image</span>
         </div>
 
         <div class="details-card">
@@ -48,6 +52,12 @@
             <h1 th:text="${product.name}">
                 Product name
             </h1>
+
+            <p class="detail-category"
+               th:if="${product.manf != null}"
+               th:text="|Manufacturer: ${product.manf}|">
+                Manufacturer
+            </p>
 
             <p class="detail-category"
                th:text="${product.category}">
@@ -62,6 +72,17 @@
             <strong class="detail-price">
                 $<span th:text="${product.price}">0.00</span>
             </strong>
+
+            <p class="detail-stock"
+               th:if="${stockQuantity == 0}">
+                Out of stock
+            </p>
+
+            <p class="detail-stock"
+               th:if="${stockQuantity > 0}"
+               th:text="|In stock: ${stockQuantity}|">
+                In stock: 1
+            </p>
 
             <form class="cart-form"
                   action="/cart/add"

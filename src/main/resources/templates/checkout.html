@@ -43,6 +43,7 @@
     <section class="checkout-layout">
 
         <p class="form-message success" th:if="${orderMessage}" th:text="${orderMessage}"></p>
+        <p class="form-message" th:if="${stockMessage}" th:text="${stockMessage}"></p>
 
         <div class="checkout-card">
             <h2>Shipping Information</h2>
