@@ -35,18 +35,18 @@
         </div>
 
         <div class="stat-card">
-            <span>Pending Orders</span>
+            <span>Pending Orders: </span>
             <strong th:text="${pendingOrders}">0</strong>
         </div>
 
         <div class="stat-card">
-            <span>Low Stock Items</span>
+            <span>Low Stock Items: </span>
             <strong th:text="${#lists.size(lowStockItems)}">0</strong>
         </div>
 
         <div class="stat-card">
             <span>Total Revenue</span>
-            <strong>$<span th:text="${totalRevenue}">0.00</span></strong>
+            <strong>$<span th:text="${#numbers.formatDecimal(totalRevenue, 1, 2)}">0.00</span></strong>
         </div>
     </section>
 
@@ -69,7 +69,7 @@
     </section>
 
     <section class="admin-table-section">
-        <h2>Low stock items</h2>
+        <h2>Low Stock Items</h2>
 
         <p th:if="${#lists.isEmpty(lowStockItems)}">
             No products are currently low in stock.
@@ -115,7 +115,8 @@
             <thead>
             <tr>
                 <th>Order ID</th>
-                <th>Customer</th>
+                <th>Customer ID</th>
+                <th>Order Date</th>
                 <th>Status</th>
                 <th>Total</th>
             </tr>
@@ -123,10 +124,11 @@
 
             <tbody>
             <tr th:each="order : ${recentOrders}">
-                <td th:text="${order.id}">Order ID</td>
-                <td th:text="${order.customerName}">Customer</td>
-                <td th:text="${order.status}">Pending</td>
-                <td>$<span th:text="${order.total}">0.00</span></td>
+                <td th:text="${order.orderId}">Order ID</td>
+                <td th:text="${order.customerId}">Customer ID</td>
+                <td th:text="${#temporals.format(order.orderDate, 'MMM d, yyyy h:mm a')}">Order date</td>
+                <td th:text="${order.orderStatus}">PENDING</td>
+                <td>$<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">0.00</span></td>
             </tr>
             </tbody>
         </table>

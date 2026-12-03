@@ -1,5 +1,7 @@
 package cs157a.ecommerce157a;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -40,8 +42,40 @@ public class OrderRepository {
         );
     }
 
+    public int countByStatus(Status status) {
+        return jdbc.queryForObject(
+            "SELECT COUNT(*) FROM Orders WHERE ORDER_STATUS = ?",
+            Integer.class,
+            statusToDatabase(status)
+        );
+    }
+
+    public BigDecimal totalRevenue() {
+        return jdbc.queryForObject(
+            "SELECT COALESCE(SUM(TOTAL_AMOUNT), 0) FROM Orders",
+            BigDecimal.class
+        );
+    }
+
+    public List<StoredOrder> findPlacedSince(LocalDateTime since) {
+        return jdbc.query(
+            "SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS "
+                + "FROM Orders WHERE ORDER_DATE >= ? ORDER BY ORDER_DATE DESC, ORDER_ID DESC",
+            MAPPER,
+            java.sql.Timestamp.valueOf(since)
+        );
+    }
+
     public java.util.Optional<StoredOrder> findById(Integer orderId) {
         return jdbc.query("SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS FROM Orders WHERE ORDER_ID = ?", MAPPER, orderId).stream().findFirst();
+    }
+
+    public int updateStatus(Integer orderId, Status status) {
+        return jdbc.update(
+            "UPDATE Orders SET ORDER_STATUS = ? WHERE ORDER_ID = ?",
+            statusToDatabase(status),
+            orderId
+        );
     }
 
     public int insert(Order value) {

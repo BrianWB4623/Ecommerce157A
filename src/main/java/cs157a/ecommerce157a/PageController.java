@@ -1,8 +1,11 @@
 package cs157a.ecommerce157a;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import jakarta.servlet.http.HttpSession;
 
@@ -36,6 +39,10 @@ public class PageController {
     public String adminDashboard(Model model) {
         model.addAttribute("totalProducts", productRepository.countProducts());
         model.addAttribute("lowStockItems", inventoryRepository.findLowStockForAdmin());
+        model.addAttribute("pendingOrders", orderRepository.countByStatus(Status.PENDING));
+        model.addAttribute("totalRevenue", orderRepository.totalRevenue());
+        model.addAttribute("recentOrders",
+            orderRepository.findPlacedSince(LocalDateTime.now().minusDays(7)));
         return "admin-dashboard";
     }
 
@@ -57,6 +64,14 @@ public class PageController {
     public String adminOrders(Model model) {
         model.addAttribute("orders", orderRepository.findAll());
         return "admin-orders";
+    }
+
+    @PostMapping("/admin/orders/update")
+    public String updateOrderStatus(
+            @RequestParam Integer orderId,
+            @RequestParam Status status) {
+        orderRepository.updateStatus(orderId, status);
+        return "redirect:/admin/orders";
     }
 
     @GetMapping("/admin/inventory")

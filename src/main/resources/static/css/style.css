@@ -45,6 +45,8 @@ a {
     font-size: 1.35rem;
     font-weight: 700;
     gap: 10px;
+    letter-spacing: -0.04em;
+    line-height: 1;
 }
 
 .brand-mark {
@@ -53,8 +55,10 @@ a {
     border-radius: 10px 10px 10px 2px;
     color: var(--white);
     display: inline-flex;
+    font-size: 1rem;
     height: 30px;
     justify-content: center;
+    line-height: 1;
     width: 30px;
 }
 
