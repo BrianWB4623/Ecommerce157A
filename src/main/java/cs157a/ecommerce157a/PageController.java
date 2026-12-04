@@ -45,6 +45,28 @@ public class PageController {
         return "orders";
     }
 
+    @GetMapping("/orders/{orderId}")
+    public String customerOrderDetails(
+            @PathVariable Integer orderId,
+            Model model,
+            HttpSession session) {
+        Integer customerId = (Integer) session.getAttribute("customerId");
+        if (customerId == null) {
+            return "redirect:/";
+        }
+
+        var order = orderRepository.findById(orderId);
+        if (order.isEmpty() || !customerId.equals(order.get().customerId())) {
+            return "redirect:/orders";
+        }
+
+        model.addAttribute("orderId", orderId);
+        model.addAttribute("shipping",
+            shippingRepository.findById(order.get().shippingId()).orElse(null));
+        model.addAttribute("orderDetails", orderDetailsRepository.findByOrderId(orderId));
+        return "customer-order-details";
+    }
+
     @GetMapping("/admin")
     public String adminDashboard(Model model) {
         model.addAttribute("totalProducts", productRepository.countProducts());

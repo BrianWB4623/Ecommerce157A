@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | Speedwagon</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/account-menu.js}" defer></script>
+</head>
+<body>
+
+<main class="page-shell">
+
+    <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span>Speedwagon</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/shop">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">Orders</a>
+            <div class="account-menu">
+                <button class="account-trigger" type="button" aria-expanded="false">Account</button>
+                <div class="account-dropdown">
+                    <a href="/account-details">Account details</a>
+                    <a href="/shipping-address">Shipping address</a>
+                    <form action="/logout" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+        <h1>Order <em th:text="'#' + ${orderId}">#1</em></h1>
+        <p class="intro">Your shipping address and the products included in this order.</p>
+    </section>
+
+    <section class="orders-section">
+        <h2>Shipping information</h2>
+        <div class="table-wrapper" th:if="${shipping != null}">
+            <table class="order-history-table">
+                <thead>
+                <tr>
+                    <th>Address 1</th>
+                    <th>Address 2</th>
+                    <th>City</th>
+                    <th>Province</th>
+                    <th>Country</th>
+                    <th>ZIP Code</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${shipping.address1}">123 Main Street</td>
+                    <td th:text="${shipping.address2}">Apartment 4</td>
+                    <td th:text="${shipping.city}">City</td>
+                    <td th:text="${shipping.province}">Province</td>
+                    <td th:text="${shipping.country}">Country</td>
+                    <td th:text="${shipping.zipCode}">00000</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${shipping == null}">No shipping address found.</p>
+
+        <h2>Products in this order</h2>
+        <p th:if="${#lists.isEmpty(orderDetails)}">No order details found.</p>
+
+        <div class="table-wrapper" th:if="${not #lists.isEmpty(orderDetails)}">
+            <table class="order-history-table">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="detail : ${orderDetails}">
+                    <td th:text="${detail.productName}">Product name</td>
+                    <td th:text="${detail.quantity}">1</td>
+                    <td>$<span th:text="${#numbers.formatDecimal(detail.purchasePrice, 1, 2)}">0.00</span></td>
+                    <td>$<span th:text="${#numbers.formatDecimal(detail.subtotal(), 1, 2)}">0.00</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a class="back-link" href="/orders">← Back to order history</a>
+    </section>
+
+</main>
+
+</body>
+</html>

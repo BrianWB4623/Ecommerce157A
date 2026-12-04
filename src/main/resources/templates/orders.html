@@ -55,6 +55,7 @@
                     <th>Order date</th>
                     <th>Total</th>
                     <th>Status</th>
+                    <th>View</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -68,6 +69,12 @@
                     </td>
                     <td>
                         <span class="status" th:text="${order.orderStatus}">PENDING</span>
+                    </td>
+                    <td>
+                        <a class="btn"
+                           th:href="@{/orders/{orderId}(orderId=${order.orderId})}">
+                            View
+                        </a>
                     </td>
                 </tr>
                 </tbody>
