@@ -23,6 +23,22 @@ public class OrderDetailsRepository {
         return jdbc.query("SELECT ORDER_ID, PRODUCT_ID, QUANTITY, PURCHASE_PRICE FROM OrderDetails ORDER BY ORDER_ID, PRODUCT_ID", MAPPER);
     }
 
+    public List<AdminOrderDetail> findByOrderId(Integer orderId) {
+        return jdbc.query(
+            "SELECT od.ORDER_ID, od.PRODUCT_ID, p.NAME AS PRODUCT_NAME, "
+                + "od.QUANTITY, od.PURCHASE_PRICE "
+                + "FROM OrderDetails od "
+                + "JOIN Products p ON p.PRODUCT_ID = od.PRODUCT_ID "
+                + "WHERE od.ORDER_ID = ? ORDER BY od.PRODUCT_ID",
+            (rs, rowNum) -> new AdminOrderDetail(
+                rs.getInt("ORDER_ID"),
+                rs.getInt("PRODUCT_ID"),
+                rs.getString("PRODUCT_NAME"),
+                rs.getInt("QUANTITY"),
+                rs.getBigDecimal("PURCHASE_PRICE")),
+            orderId);
+    }
+
     public java.util.Optional<OrderDetails> findById(Integer orderId, Integer productId) {
         return jdbc.query("SELECT ORDER_ID, PRODUCT_ID, QUANTITY, PURCHASE_PRICE FROM OrderDetails WHERE ORDER_ID = ? AND PRODUCT_ID = ?", MAPPER, orderId, productId).stream().findFirst();
     }

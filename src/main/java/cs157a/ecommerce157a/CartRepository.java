@@ -1,6 +1,5 @@
 package cs157a.ecommerce157a;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;

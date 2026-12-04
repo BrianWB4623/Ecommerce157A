@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import jakarta.servlet.http.HttpSession;
@@ -15,13 +16,22 @@ public class PageController {
     private final ProductRepository productRepository;
     private final InventoryRepository inventoryRepository;
     private final OrderRepository orderRepository;
+    private final OrderDetailsRepository orderDetailsRepository;
+    private final CustomerRepository customerRepository;
+    private final ShippingRepository shippingRepository;
 
     public PageController(ProductRepository productRepository,
             InventoryRepository inventoryRepository,
-            OrderRepository orderRepository) {
+            OrderRepository orderRepository,
+            OrderDetailsRepository orderDetailsRepository,
+            CustomerRepository customerRepository,
+            ShippingRepository shippingRepository) {
         this.productRepository = productRepository;
         this.inventoryRepository = inventoryRepository;
         this.orderRepository = orderRepository;
+        this.orderDetailsRepository = orderDetailsRepository;
+        this.customerRepository = customerRepository;
+        this.shippingRepository = shippingRepository;
     }
 
     @GetMapping("/orders")
@@ -64,6 +74,24 @@ public class PageController {
     public String adminOrders(Model model) {
         model.addAttribute("orders", orderRepository.findAll());
         return "admin-orders";
+    }
+
+    @GetMapping("/admin/orders/{orderId}")
+    public String adminOrderDetails(
+            @PathVariable Integer orderId,
+            Model model) {
+        var order = orderRepository.findById(orderId);
+        if (order.isEmpty()) {
+            return "redirect:/admin/orders";
+        }
+
+        model.addAttribute("orderId", orderId);
+        model.addAttribute("customer",
+            customerRepository.findById(order.get().customerId()).orElse(null));
+        model.addAttribute("shipping",
+            shippingRepository.findById(order.get().shippingId()).orElse(null));
+        model.addAttribute("orderDetails", orderDetailsRepository.findByOrderId(orderId));
+        return "admin-order-details";
     }
 
     @PostMapping("/admin/orders/update")

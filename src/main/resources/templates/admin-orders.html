@@ -50,6 +50,7 @@
                 <th>Total</th>
                 <th>Status</th>
                 <th>Update</th>
+                <th>View</th>
             </tr>
             </thead>
 
@@ -105,6 +106,13 @@
                             Update
                         </button>
                     </form>
+                </td>
+
+                <td>
+                    <a class="btn"
+                       th:href="@{/admin/orders/{orderId}(orderId=${order.orderId})}">
+                        View
+                    </a>
                 </td>
 
             </tr>
