@@ -113,6 +113,78 @@
         </div>
 
     </section>
+    <section class="reviews-section">
+
+        <h2>Customer Reviews</h2>
+
+        <p th:if="${reviews == null or #lists.isEmpty(reviews)}">
+            No reviews have been submitted for this product yet.
+        </p>
+
+        <article class="review-card"
+                 th:each="review : ${reviews}">
+
+            <div class="review-header">
+                <strong th:text="${review.customerName}">
+                    Customer name
+                </strong>
+
+                <span class="review-rating">
+                <span th:text="${review.rating}">5</span>/5
+            </span>
+            </div>
+
+            <p th:text="${review.comment}">
+                Review comment
+            </p>
+
+            <small th:text="${review.reviewDate}">
+                Review date
+            </small>
+
+        </article>
+
+    </section>
+
+    <section class="review-form-section">
+
+        <h2>Leave a Review</h2>
+
+        <form action="/reviews/create" method="post">
+
+            <input type="hidden"
+                   name="productId"
+                   th:value="${product.productId}">
+
+            <div class="form-group">
+                <label for="rating">Rating</label>
+
+                <select id="rating" name="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Review</label>
+
+                <textarea id="comment"
+                          name="comment"
+                          rows="5"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit review
+            </button>
+
+        </form>
+
+    </section>
 </main>
 
 </body>
