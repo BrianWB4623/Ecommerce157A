@@ -27,8 +27,32 @@ public class ReviewsRepository {
         return jdbc.query("SELECT CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW FROM Reviews WHERE CUSTOMER_ID = ? AND PRODUCT_ID = ?", MAPPER, customerId, productId).stream().findFirst();
     }
 
+    public List<CustomerReview> findByProductId(Integer productId) {
+        return jdbc.query(
+            "SELECT c.FIRST_NAME, r.STAR_RATING, r.REVIEW "
+                + "FROM Reviews r "
+                + "JOIN Customers c ON c.CUSTOMER_ID = r.CUSTOMER_ID "
+                + "WHERE r.PRODUCT_ID = ? "
+                + "ORDER BY r.CUSTOMER_ID",
+            (rs, rowNum) -> new CustomerReview(
+                rs.getString("FIRST_NAME"),
+                rs.getInt("STAR_RATING"),
+                rs.getString("REVIEW")),
+            productId);
+    }
+
     public void insert(Reviews value) {
         jdbc.update("INSERT INTO Reviews (CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW) VALUES (?, ?, ?, ?)",
             value.customerId(), value.productId(), value.starRating(), value.review());
+    }
+
+    public void save(Reviews value) {
+        jdbc.update(
+            "INSERT INTO Reviews (CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW) VALUES (?, ?, ?, ?) "
+                + "ON DUPLICATE KEY UPDATE STAR_RATING = VALUES(STAR_RATING), REVIEW = VALUES(REVIEW)",
+            value.customerId(),
+            value.productId(),
+            value.starRating(),
+            value.review());
     }
 }

@@ -25,11 +25,14 @@ public class ProductController {
 
     private final ProductRepository repository;
     private final InventoryRepository inventoryRepository;
+    private final ReviewsRepository reviewsRepository;
 
     public ProductController(ProductRepository repository,
-            InventoryRepository inventoryRepository) {
+            InventoryRepository inventoryRepository,
+            ReviewsRepository reviewsRepository) {
         this.repository = repository;
         this.inventoryRepository = inventoryRepository;
+        this.reviewsRepository = reviewsRepository;
     }
 
     public record CreateProductRequest(
@@ -74,7 +77,10 @@ public class ProductController {
     }
 
     @GetMapping("/product-details")
-    public String productDetails(@RequestParam Integer id, Model model) {
+    public String productDetails(
+            @RequestParam Integer id,
+            Model model,
+            jakarta.servlet.http.HttpSession session) {
         return repository.findById(id)
             .map(product -> {
                 model.addAttribute("product", product);
@@ -89,6 +95,8 @@ public class ProductController {
                         ? null
                         : "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image)
                 );
+                model.addAttribute("reviews", reviewsRepository.findByProductId(product.productId()));
+                model.addAttribute("customerLoggedIn", session.getAttribute("customerId") != null);
                 return "product-details";
             })
             .orElse("redirect:/shop");
