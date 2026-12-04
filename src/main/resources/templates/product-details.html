@@ -125,28 +125,25 @@
                  th:each="review : ${reviews}">
 
             <div class="review-header">
-                <strong th:text="${review.customerName}">
-                    Customer name
+                <strong th:text="${review.firstName}">
+                    Customer first name
                 </strong>
 
                 <span class="review-rating">
-                <span th:text="${review.rating}">5</span>/5
+                Rating - <span th:text="${review.starRating}">5</span>
+                - <span th:text="${review.ratingDescription()}">Excellent</span>
             </span>
             </div>
 
-            <p th:text="${review.comment}">
+            <p th:text="${review.review}">
                 Review comment
             </p>
-
-            <small th:text="${review.reviewDate}">
-                Review date
-            </small>
 
         </article>
 
     </section>
 
-    <section class="review-form-section">
+    <section class="review-form-section" th:if="${customerLoggedIn}">
 
         <h2>Leave a Review</h2>
 
@@ -184,6 +181,11 @@
 
         </form>
 
+    </section>
+
+    <section class="review-form-section" th:if="${not customerLoggedIn}">
+        <h2>Leave a Review</h2>
+        <p>Please log in as a customer to submit a review.</p>
     </section>
 </main>
 

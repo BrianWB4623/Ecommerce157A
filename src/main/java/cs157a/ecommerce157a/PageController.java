@@ -19,19 +19,22 @@ public class PageController {
     private final OrderDetailsRepository orderDetailsRepository;
     private final CustomerRepository customerRepository;
     private final ShippingRepository shippingRepository;
+    private final ReviewsRepository reviewsRepository;
 
     public PageController(ProductRepository productRepository,
             InventoryRepository inventoryRepository,
             OrderRepository orderRepository,
             OrderDetailsRepository orderDetailsRepository,
             CustomerRepository customerRepository,
-            ShippingRepository shippingRepository) {
+            ShippingRepository shippingRepository,
+            ReviewsRepository reviewsRepository) {
         this.productRepository = productRepository;
         this.inventoryRepository = inventoryRepository;
         this.orderRepository = orderRepository;
         this.orderDetailsRepository = orderDetailsRepository;
         this.customerRepository = customerRepository;
         this.shippingRepository = shippingRepository;
+        this.reviewsRepository = reviewsRepository;
     }
 
     @GetMapping("/orders")
@@ -43,6 +46,53 @@ public class PageController {
 
         model.addAttribute("orders", orderRepository.findByCustomerId(customerId));
         return "orders";
+    }
+
+    @GetMapping("/orders/{orderId}")
+    public String customerOrderDetails(
+            @PathVariable Integer orderId,
+            Model model,
+            HttpSession session) {
+        Integer customerId = (Integer) session.getAttribute("customerId");
+        if (customerId == null) {
+            return "redirect:/";
+        }
+
+        var order = orderRepository.findById(orderId);
+        if (order.isEmpty() || !customerId.equals(order.get().customerId())) {
+            return "redirect:/orders";
+        }
+
+        model.addAttribute("orderId", orderId);
+        model.addAttribute("shipping",
+            shippingRepository.findById(order.get().shippingId()).orElse(null));
+        model.addAttribute("orderDetails", orderDetailsRepository.findByOrderId(orderId));
+        return "customer-order-details";
+    }
+
+    @PostMapping("/reviews/create")
+    public String createReview(
+            @RequestParam Integer productId,
+            @RequestParam Integer rating,
+            @RequestParam String comment,
+            HttpSession session) {
+        Integer customerId = (Integer) session.getAttribute("customerId");
+        if (customerId == null) {
+            return "redirect:/";
+        }
+
+        if (productRepository.findById(productId).isEmpty()
+                || rating == null || rating < 1 || rating > 5
+                || comment == null || comment.isBlank()) {
+            return "redirect:/product-details?id=" + productId;
+        }
+
+        reviewsRepository.save(new Reviews(
+            customerId,
+            productId,
+            rating,
+            comment.trim()));
+        return "redirect:/product-details?id=" + productId;
     }
 
     @GetMapping("/admin")
