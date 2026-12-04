@@ -57,3 +57,22 @@ VALUES
 ('Emerson', 'Clark', 'DemoEmp15!', 'emerson.clark@example.com', 82000.00),
 ('Finley', 'Robinson', 'DemoEmp16!', 'finley.robinson@example.com', 49500.00);
 
+INSERT INTO Products(NAME, MANF, CATEGORY, DESCRIPTION, PRICE)
+VALUES
+('', '', '', '', '', ''),
+
+INSERT INTO Reviews(CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW)
+VALUES
+('', '', '', ''),
+
+INSERT INTO Orders(CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS)
+VALUES
+('', '', '', '', '', ),
+
+INSERT INTO OrderDetails(ORDER_ID, PRODUCT_ID, QUANTITY, PURCHASE_PRICE)
+VALUES
+('', '', , ),
+
+INSERT INTO Inventory(PRODUCT_ID, IN_STOCK_QUANTITY)
+VALUES
+('', '', , ),
