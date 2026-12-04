@@ -54,6 +54,32 @@
 
             <button class="btn" type="submit">Add inventory</button>
         </form>
+
+    </section>
+
+    <section class="form-card inventory-search-card">
+        <h2>Search inventory</h2>
+        <form class="inventory-filter-form" action="/admin/inventory" method="get">
+            <div class="form-group">
+                <label for="search">Search products</label>
+                <input id="search"
+                       name="search"
+                       type="search"
+                       placeholder="Search by product name"
+                       th:value="${search}">
+            </div>
+
+            <div class="form-group">
+                <label for="sort">Inventory order</label>
+                <select id="sort" name="sort">
+                    <option value="none" th:selected="${sort == 'none'}">None</option>
+                    <option value="asc" th:selected="${sort == 'asc'}">Ascending</option>
+                    <option value="desc" th:selected="${sort == 'desc'}">Descending</option>
+                </select>
+            </div>
+
+            <button class="btn inventory-filter-button" type="submit">Apply</button>
+        </form>
     </section>
 
     <section class="admin-table-section">

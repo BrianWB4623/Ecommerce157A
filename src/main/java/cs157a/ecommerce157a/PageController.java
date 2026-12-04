@@ -153,9 +153,20 @@ public class PageController {
     }
 
     @GetMapping("/admin/inventory")
-    public String adminInventory(Model model) {
-        model.addAttribute("inventoryItems", inventoryRepository.findAllForAdmin());
+    public String adminInventory(
+            @RequestParam(required = false, defaultValue = "") String search,
+            @RequestParam(required = false, defaultValue = "none") String sort,
+            Model model) {
+        String selectedSort = switch (sort) {
+            case "asc", "desc" -> sort;
+            default -> "none";
+        };
+
+        model.addAttribute("inventoryItems",
+            inventoryRepository.findAllForAdmin(search, selectedSort));
         model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("search", search);
+        model.addAttribute("sort", selectedSort);
         return "admin-inventory";
     }
 }

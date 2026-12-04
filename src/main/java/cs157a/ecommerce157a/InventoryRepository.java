@@ -1,6 +1,7 @@
 package cs157a.ecommerce157a;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Optional;
 
@@ -35,14 +36,31 @@ public class InventoryRepository {
     }
 
     public List<InventoryItem> findAllForAdmin() {
-        return jdbc.query(
-            """
+        return findAllForAdmin("", "none");
+    }
+
+    public List<InventoryItem> findAllForAdmin(String search, String sort) {
+        StringBuilder sql = new StringBuilder("""
             SELECT p.PRODUCT_ID, p.NAME, p.IMAGE,
                    COALESCE(i.IN_STOCK_QUANTITY, 0) AS IN_STOCK_QUANTITY
             FROM Products p
             LEFT JOIN Inventory i ON i.PRODUCT_ID = p.PRODUCT_ID
-            ORDER BY p.NAME
-            """,
+            """);
+        List<Object> parameters = new ArrayList<>();
+
+        if (search != null && !search.isBlank()) {
+            sql.append("WHERE LOWER(p.NAME) LIKE LOWER(?) ");
+            parameters.add("%" + search.trim() + "%");
+        }
+
+        if ("asc".equals(sort)) {
+            sql.append("ORDER BY COALESCE(i.IN_STOCK_QUANTITY, 0) ASC");
+        } else if ("desc".equals(sort)) {
+            sql.append("ORDER BY COALESCE(i.IN_STOCK_QUANTITY, 0) DESC");
+        }
+
+        return jdbc.query(
+            sql.toString(),
             (rs, rowNum) -> {
                 byte[] image = rs.getBytes("IMAGE");
                 String imageDataUrl = image == null
@@ -55,7 +73,8 @@ public class InventoryRepository {
                     rs.getInt("IN_STOCK_QUANTITY"),
                     imageDataUrl
                 );
-            }
+            },
+            parameters.toArray()
         );
     }
 
