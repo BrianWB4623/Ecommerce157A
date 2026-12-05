@@ -30,10 +30,12 @@ public class OrderRepository {
             statusFromDatabase(rs.getInt("ORDER_STATUS")));
 
     public List<StoredOrder> findAll() {
+        // Loads every order sorted by its order ID.
         return jdbc.query("SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS FROM Orders ORDER BY ORDER_ID", MAPPER);
     }
 
     public List<StoredOrder> findByCustomerId(Integer customerId) {
+        // Loads a customer's orders with the newest orders first.
         return jdbc.query(
             "SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS "
                 + "FROM Orders WHERE CUSTOMER_ID = ? ORDER BY ORDER_DATE DESC, ORDER_ID DESC",
@@ -43,6 +45,7 @@ public class OrderRepository {
     }
 
     public int countByStatus(Status status) {
+        // Counts orders currently having the requested status.
         return jdbc.queryForObject(
             "SELECT COUNT(*) FROM Orders WHERE ORDER_STATUS = ?",
             Integer.class,
@@ -51,6 +54,7 @@ public class OrderRepository {
     }
 
     public BigDecimal totalRevenue() {
+        // Calculates the total amount across all orders.
         return jdbc.queryForObject(
             "SELECT COALESCE(SUM(TOTAL_AMOUNT), 0) FROM Orders",
             BigDecimal.class
@@ -58,6 +62,7 @@ public class OrderRepository {
     }
 
     public List<StoredOrder> findPlacedSince(LocalDateTime since) {
+        // Loads orders placed on or after the supplied timestamp.
         return jdbc.query(
             "SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS "
                 + "FROM Orders WHERE ORDER_DATE >= ? ORDER BY ORDER_DATE DESC, ORDER_ID DESC",
@@ -67,10 +72,12 @@ public class OrderRepository {
     }
 
     public java.util.Optional<StoredOrder> findById(Integer orderId) {
+        // Finds one order by its order ID.
         return jdbc.query("SELECT ORDER_ID, CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS FROM Orders WHERE ORDER_ID = ?", MAPPER, orderId).stream().findFirst();
     }
 
     public int updateStatus(Integer orderId, Status status) {
+        // Changes the status of one order.
         return jdbc.update(
             "UPDATE Orders SET ORDER_STATUS = ? WHERE ORDER_ID = ?",
             statusToDatabase(status),
@@ -80,6 +87,7 @@ public class OrderRepository {
 
     public int insert(Order value) {
         GeneratedKeyHolder keys = new GeneratedKeyHolder();
+        // Inserts an order and requests the database-generated order ID.
         jdbc.update(connection -> {
             var statement = connection.prepareStatement(
                 "INSERT INTO Orders (CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);

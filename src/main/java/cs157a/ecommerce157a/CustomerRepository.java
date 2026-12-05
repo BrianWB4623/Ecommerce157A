@@ -14,6 +14,7 @@ public class CustomerRepository {
     }
 
     public void insert(String firstName, String lastName, String phone, String email, String password) {
+        // Inserts a newly registered customer's account details.
         String sql = """
             INSERT INTO Customers
                 (FIRST_NAME, LAST_NAME, PHONE, EMAIL, PASSWORD)
@@ -24,6 +25,7 @@ public class CustomerRepository {
     }
 
     public boolean emailExists(String email) { 
+        // Counts customers using the supplied email address to detect duplicates.
         Integer count = jdbc.queryForObject(
             "SELECT COUNT(*) FROM Customers WHERE EMAIL = ?",
             Integer.class,
@@ -33,6 +35,7 @@ public class CustomerRepository {
     }
 
     public boolean credentialsMatch(String email, String password) {
+        // Counts customers whose email and password match the login request.
         Integer count = jdbc.queryForObject(
             "SELECT COUNT(*) FROM Customers WHERE EMAIL = ? AND PASSWORD = ?",
             Integer.class,
@@ -43,6 +46,7 @@ public class CustomerRepository {
     }
 
     public Optional<Integer> findCustomerId(String email, String password) {
+        // Finds the customer ID associated with valid login credentials.
         return jdbc.query(
             "SELECT CUSTOMER_ID FROM Customers WHERE EMAIL = ? AND PASSWORD = ?",
             (rs, rowNum) -> rs.getInt("CUSTOMER_ID"),
@@ -52,6 +56,7 @@ public class CustomerRepository {
     }
 
     public Optional<Customer> findById(Integer customerId) {
+        // Loads all stored account fields for one customer ID.
         return jdbc.query(
             "SELECT CUSTOMER_ID, FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL FROM Customers WHERE CUSTOMER_ID = ?",
             (rs, rowNum) -> new Customer(
@@ -68,6 +73,7 @@ public class CustomerRepository {
 
     public void updateProfile(Integer customerId, String firstName, String lastName,
             String phone, String email) {
+        // Updates the editable profile fields for one customer.
         jdbc.update(
             "UPDATE Customers SET FIRST_NAME = ?, LAST_NAME = ?, PHONE = ?, EMAIL = ? WHERE CUSTOMER_ID = ?",
             firstName,

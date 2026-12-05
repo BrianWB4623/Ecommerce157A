@@ -39,6 +39,7 @@ public class EmployeeRepository {
         );
 
     public List<EmployeeSummary> findAll() {
+        // Loads all employees without exposing their passwords.
         return jdbc.query(
             """
             SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, SALARY
@@ -50,6 +51,7 @@ public class EmployeeRepository {
     }
 
     public Optional<EmployeeSummary> findById(Integer employeeId) {
+        // Loads one employee summary by employee ID without exposing its password.
         return jdbc.query(
             """
             SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, SALARY
@@ -62,6 +64,7 @@ public class EmployeeRepository {
     }
 
     public Optional<Integer> findEmployeeId(String email, String password) {
+        // Finds an employee ID when the supplied credentials are valid.
         return jdbc.query(
             "SELECT EMPLOYEE_ID FROM Employee WHERE EMAIL = ? AND PASSWORD = ?",
             (rs, rowNum) -> rs.getInt("EMPLOYEE_ID"),
@@ -73,6 +76,7 @@ public class EmployeeRepository {
     public int insert(Employee employee) {
         GeneratedKeyHolder keys = new GeneratedKeyHolder();
 
+        // Inserts an employee and requests the database-generated employee ID.
         jdbc.update(connection -> {
             var statement = connection.prepareStatement(
                 """
@@ -96,6 +100,7 @@ public class EmployeeRepository {
     }
 
     public int deleteById(Integer employeeId) {
+        // Deletes the employee identified by the supplied employee ID.
         return jdbc.update(
             "DELETE FROM Employee WHERE EMPLOYEE_ID = ?",
             employeeId

@@ -18,6 +18,7 @@ public class InventoryRepository {
     }
 
     public List<Inventory> findAll() {
+        // Loads the stored inventory quantity for every product.
         return jdbc.query(
             "SELECT PRODUCT_ID, IN_STOCK_QUANTITY FROM Inventory",
             (rs, rowNum) -> new Inventory(
@@ -28,6 +29,7 @@ public class InventoryRepository {
     }
 
     public Optional<Integer> findQuantityByProductId(Integer productId) {
+        // Loads the inventory quantity for one product.
         return jdbc.query(
             "SELECT IN_STOCK_QUANTITY FROM Inventory WHERE PRODUCT_ID = ?",
             (rs, rowNum) -> rs.getInt("IN_STOCK_QUANTITY"),
@@ -40,6 +42,7 @@ public class InventoryRepository {
     }
 
     public List<InventoryItem> findAllForAdmin(String search, String sort) {
+        // Builds the admin inventory query, optionally filtering by product name and sorting by quantity.
         StringBuilder sql = new StringBuilder("""
             SELECT p.PRODUCT_ID, p.NAME, p.IMAGE,
                    COALESCE(i.IN_STOCK_QUANTITY, 0) AS IN_STOCK_QUANTITY
@@ -85,6 +88,7 @@ public class InventoryRepository {
     }
 
     public void insert(Inventory inventory) {
+        // Inserts the initial inventory quantity for a product.
         jdbc.update(
             """
             INSERT INTO Inventory (PRODUCT_ID, IN_STOCK_QUANTITY)
@@ -96,6 +100,7 @@ public class InventoryRepository {
     }
 
     public int updateQuantity(Integer productId, Integer quantity) {
+        // Replaces the inventory quantity for an existing product row.
         return jdbc.update(
             """
             UPDATE Inventory
@@ -108,6 +113,7 @@ public class InventoryRepository {
     }
 
     public void saveQuantity(Integer productId, Integer quantity) {
+        // Inserts or overwrites a product's inventory quantity in one operation.
         jdbc.update(
             """
             INSERT INTO Inventory (PRODUCT_ID, IN_STOCK_QUANTITY)

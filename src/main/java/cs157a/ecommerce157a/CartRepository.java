@@ -15,6 +15,7 @@ public class CartRepository {
     }
 
     public List<CartItem> findByCustomerId(Integer customerId) {
+        // Loads a customer's cart items with product details and calculated subtotals.
         return jdbc.query(
             """
             SELECT p.PRODUCT_ID, p.NAME, p.MANF, p.CATEGORY,
@@ -43,6 +44,7 @@ public class CartRepository {
     }
 
     public void add(Integer customerId, Integer productId, Integer quantity) {
+        // Adds a product to the cart or increases its quantity when it is already present.
         jdbc.update(
             """
             INSERT INTO CartItems (CUSTOMER_ID, PRODUCT_ID, QUANTITY)
@@ -56,6 +58,7 @@ public class CartRepository {
     }
 
     public void update(Integer customerId, Integer productId, Integer quantity) {
+        // Replaces the quantity for one product in a customer's cart.
         jdbc.update(
             "UPDATE CartItems SET QUANTITY = ? WHERE CUSTOMER_ID = ? AND PRODUCT_ID = ?",
             quantity,
@@ -65,6 +68,7 @@ public class CartRepository {
     }
 
     public void remove(Integer customerId, Integer productId) {
+        // Removes one product from a customer's cart.
         jdbc.update(
             "DELETE FROM CartItems WHERE CUSTOMER_ID = ? AND PRODUCT_ID = ?",
             customerId,
@@ -73,6 +77,7 @@ public class CartRepository {
     }
 
     public void clear(Integer customerId) {
+        // Removes every cart item belonging to a customer.
         jdbc.update("DELETE FROM CartItems WHERE CUSTOMER_ID = ?", customerId);
     }
 }

@@ -17,6 +17,7 @@ public class ProductRepository {
     }
 
     public List<Product> findAll() {
+        // Loads all product records for browsing and administration.
         String sql = """
             SELECT PRODUCT_ID, NAME, MANF, CATEGORY,
                    DESCRIPTION, IMAGE, PRICE
@@ -35,6 +36,7 @@ public class ProductRepository {
     }
 
     public int countProducts() {
+        // Counts the total number of products in the catalog.
         Integer count = jdbc.queryForObject(
             "SELECT COUNT(*) FROM Products",
             Integer.class
@@ -43,6 +45,7 @@ public class ProductRepository {
     }
 
     public Optional<Product> findById(Integer id) {
+        // Loads one product by its product ID.
         List<Product> products = jdbc.query(
             """
             SELECT PRODUCT_ID, NAME, MANF, CATEGORY,
@@ -66,6 +69,7 @@ public class ProductRepository {
     }
 
     public void insert(Product product) {
+        // Inserts a product and stores its optional image as a binary value.
         String sql = """
             INSERT INTO Products
                 (NAME, MANF, CATEGORY, DESCRIPTION, IMAGE, PRICE)
@@ -91,6 +95,7 @@ public class ProductRepository {
     }
 
     public int deleteById(Integer id) {
+    // Deletes the product identified by the supplied product ID.
     return jdbc.update(
         "DELETE FROM Products WHERE PRODUCT_ID = ?",
         id
@@ -98,6 +103,7 @@ public class ProductRepository {
     }   
 
     public void update(Product product) {
+        // Updates all editable fields for an existing product.
         String sql = """
             UPDATE Products
             SET NAME = ?, MANF = ?, CATEGORY = ?, DESCRIPTION = ?, IMAGE = ?, PRICE = ?

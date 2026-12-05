@@ -20,14 +20,17 @@ public class ReviewsRepository {
             rs.getString("REVIEW"));
 
     public List<Reviews> findAll() {
+        // Loads every review sorted by customer and product.
         return jdbc.query("SELECT CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW FROM Reviews ORDER BY CUSTOMER_ID, PRODUCT_ID", MAPPER);
     }
 
     public java.util.Optional<Reviews> findById(Integer customerId, Integer productId) {
+        // Finds one review by its customer and product identifiers.
         return jdbc.query("SELECT CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW FROM Reviews WHERE CUSTOMER_ID = ? AND PRODUCT_ID = ?", MAPPER, customerId, productId).stream().findFirst();
     }
 
     public List<CustomerReview> findByProductId(Integer productId) {
+        // Loads a product's reviews with the reviewing customers' first names.
         return jdbc.query(
             "SELECT c.FIRST_NAME, r.STAR_RATING, r.REVIEW "
                 + "FROM Reviews r "
@@ -42,11 +45,13 @@ public class ReviewsRepository {
     }
 
     public void insert(Reviews value) {
+        // Inserts a new review for a customer and product pair.
         jdbc.update("INSERT INTO Reviews (CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW) VALUES (?, ?, ?, ?)",
             value.customerId(), value.productId(), value.starRating(), value.review());
     }
 
     public void save(Reviews value) {
+        // Inserts a review or updates the existing review for the same customer and product.
         jdbc.update(
             "INSERT INTO Reviews (CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW) VALUES (?, ?, ?, ?) "
                 + "ON DUPLICATE KEY UPDATE STAR_RATING = VALUES(STAR_RATING), REVIEW = VALUES(REVIEW)",

@@ -25,15 +25,18 @@ public class ShippingRepository {
             rs.getString("ZIP_CODE"));
 
     public List<Shipping> findAll() {
+        // Loads every saved shipping address sorted by shipping ID.
         return jdbc.query("SELECT SHIPPING_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE FROM Shipping ORDER BY SHIPPING_ID", MAPPER);
     }
 
     public java.util.Optional<Shipping> findById(Integer id) {
+        // Finds one shipping address by its shipping ID.
         return jdbc.query("SELECT SHIPPING_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE FROM Shipping WHERE SHIPPING_ID = ?", MAPPER, id).stream().findFirst();
     }
 
     public int insert(Shipping value) {
         GeneratedKeyHolder keys = new GeneratedKeyHolder();
+        // Inserts a shipping address and requests the database-generated shipping ID.
         jdbc.update(connection -> {
             var statement = connection.prepareStatement(
                 "INSERT INTO Shipping (ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE) VALUES (?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
@@ -49,6 +52,7 @@ public class ShippingRepository {
     }
 
     public java.util.Optional<Shipping> findByCustomerId(Integer customerId) {
+        // Finds the saved shipping address associated with a customer.
         return jdbc.query(
             "SELECT SHIPPING_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE FROM Shipping WHERE CUSTOMER_ID = ?",
             MAPPER,
@@ -57,6 +61,7 @@ public class ShippingRepository {
     }
 
     public void saveForCustomer(Integer customerId, Shipping value) {
+        // Inserts or updates a customer's saved shipping address.
         jdbc.update(
             """
             INSERT INTO Shipping (CUSTOMER_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE)
