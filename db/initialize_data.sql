@@ -2,6 +2,7 @@ USE ecommerce;
 
 INSERT INTO Customers(FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL)
 VALUES
+('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email')
 ('Alex', 'Morgan', '202-555-0100', 'DemoPass01!', 'alex.morgan@example.com'),
 ('Jordan', 'Lee', '202-555-0101', 'DemoPass02!', 'jordan.lee@example.com'),
 ('Taylor', 'Nguyen', '202-555-0102', 'DemoPass03!', 'taylor.nguyen@example.com'),
@@ -40,6 +41,7 @@ VALUES
 
 INSERT INTO Employee(FIRST_NAME, LAST_NAME, PASSWORD, EMAIL, SALARY)
 VALUES
+('FirstNameTest', 'LastNameTest', 'pass', 'email', 1000000.00)
 ('Alex', 'Morgan', 'DemoEmp01!', 'alex.morgan@example.com', 52000.00),
 ('Jordan', 'Lee', 'DemoEmp02!', 'jordan.lee@example.com', 58000.00),
 ('Taylor', 'Nguyen', 'DemoEmp03!', 'taylor.nguyen@example.com', 61500.00),
@@ -59,20 +61,81 @@ VALUES
 
 INSERT INTO Products(NAME, MANF, CATEGORY, DESCRIPTION, PRICE)
 VALUES
-('', '', '', '', '', ''),
+('Wireless Mouse', 'NovaTech', 'Electronics',
+'Wireless optical mouse with adjustable sensitivity.', 24.99),
+('Mechanical Keyboard', 'KeyForge', 'Electronics',
+ 'Mechanical keyboard with backlit keys and a USB connection.', 79.99),
+('USB-C Hub', 'ConnectPro', 'Electronics',
+ 'Six-port USB-C hub with HDMI and USB expansion ports.', 39.99),
+('Bluetooth Speaker', 'SoundPeak', 'Electronics',
+ 'Portable Bluetooth speaker with a rechargeable battery.', 49.99),
+('Laptop Stand', 'DeskWorks', 'Office',
+ 'Adjustable aluminum laptop stand for desks.', 34.99),
+('Desk Organizer', 'DeskWorks', 'Office',
+ 'Desktop organizer with compartments for pens and supplies.', 18.50),
+('LED Desk Lamp', 'BrightSpace', 'Office',
+ 'LED desk lamp with adjustable brightness and a flexible arm.', 29.99),
+('Notebook Set', 'PaperTrail', 'Office',
+ 'Set of three ruled notebooks with durable covers.', 12.99),
+('Stainless Steel Water Bottle', 'TrailMate', 'Outdoor',
+ 'Insulated 24-ounce water bottle with a leak-resistant lid.', 22.99),
+('Hiking Backpack', 'TrailMate', 'Outdoor',
+ 'Lightweight 25-liter backpack with padded shoulder straps.', 59.99),
+('Camping Lantern', 'CampGlow', 'Outdoor',
+ 'Battery-powered camping lantern with three brightness settings.', 27.50),
+('Yoga Mat', 'FlexFit', 'Fitness',
+ 'Non-slip exercise mat with a carrying strap.', 25.99),
+('Resistance Band Set', 'FlexFit', 'Fitness',
+ 'Set of five resistance bands for strength and mobility exercises.', 19.99),
+('Digital Kitchen Scale', 'HomeCraft', 'Kitchen',
+ 'Digital food scale with gram and ounce measurements.', 16.99),
+('Ceramic Mug Set', 'HomeCraft', 'Kitchen',
+ 'Set of four ceramic mugs suitable for hot and cold drinks.', 28.00),
+('Food Storage Container Set', 'FreshKeep', 'Kitchen',
+ 'Set of six reusable food containers with matching lids.', 32.99);
 
 INSERT INTO Reviews(CUSTOMER_ID, PRODUCT_ID, STAR_RATING, REVIEW)
 VALUES
-('', '', '', ''),
+(1, 1, 5, 'Comfortable mouse with accurate tracking. Great for everyday use.'),
+(2, 1, 3, 'Works well, but the buttons are louder than I expected.'),
 
-INSERT INTO Orders(CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS)
-VALUES
-('', '', '', '', '', ),
+(3, 2, 5, 'The keys feel excellent and the backlighting is easy to adjust.'),
+(4, 2, 2, 'Too noisy for a shared office, and the keyboard feels bulky.'),
 
-INSERT INTO OrderDetails(ORDER_ID, PRODUCT_ID, QUANTITY, PURCHASE_PRICE)
-VALUES
-('', '', , ),
+(5, 3, 4, 'Useful selection of ports. HDMI worked immediately with my monitor.'),
+(6, 3, 1, 'The connection kept dropping when I plugged in multiple devices.'),
 
-INSERT INTO Inventory(PRODUCT_ID, IN_STOCK_QUANTITY)
-VALUES
-('', '', , ),
+(7, 5, 4, 'Sturdy laptop stand that brings the screen to a comfortable height.'),
+(8, 6, 3, 'Keeps my desk tidy, but the compartments are smaller than expected.'),
+(9, 7, 5, 'Bright enough for studying, and the adjustable arm is very useful.'),
+
+(10, 9, 4, 'Keeps water cold for hours and fits nicely in my backpack.'),
+(11, 9, 2, 'The bottle is heavy, and the lid is difficult to clean.'),
+
+(12, 10, 5, 'Comfortable straps and plenty of room for a day hike.'),
+(13, 12, 3, 'Good cushioning, but it slides a little on my tile floor.'),
+(14, 13, 1, 'One band tore during the first week of light use.'),
+(15, 14, 4, 'Easy to read and useful for measuring ingredients.'),
+(16, 15, 5, 'The mugs feel sturdy and are a good size for morning coffee.');
+
+--Inventory automatically created on product, must modify instead of adding entry
+UPDATE Inventory
+SET IN_STOCK_QUANTITY = CASE PRODUCT_ID
+    WHEN 1 THEN 5
+    WHEN 2 THEN 3
+    WHEN 3 THEN 12
+    WHEN 4 THEN 9
+    WHEN 5 THEN 40
+    WHEN 6 THEN 23
+    WHEN 7 THEN 35
+    WHEN 8 THEN 89
+    WHEN 9 THEN 55
+    WHEN 10 THEN 20
+    WHEN 11 THEN 30
+    WHEN 12 THEN 45
+    WHEN 13 THEN 65
+    WHEN 14 THEN 10
+    WHEN 15 THEN 50
+    WHEN 16 THEN 35
+    ELSE IN_STOCK_QUANTITY
+END
