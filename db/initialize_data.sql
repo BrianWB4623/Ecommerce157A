@@ -2,7 +2,7 @@ USE ecommerce;
 
 INSERT INTO Customers(FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL)
 VALUES
-('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email')
+('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email'),
 ('Alex', 'Morgan', '202-555-0100', 'DemoPass01!', 'alex.morgan@example.com'),
 ('Jordan', 'Lee', '202-555-0101', 'DemoPass02!', 'jordan.lee@example.com'),
 ('Taylor', 'Nguyen', '202-555-0102', 'DemoPass03!', 'taylor.nguyen@example.com'),
@@ -41,7 +41,7 @@ VALUES
 
 INSERT INTO Employee(FIRST_NAME, LAST_NAME, PASSWORD, EMAIL, SALARY)
 VALUES
-('FirstNameTest', 'LastNameTest', 'pass', 'email', 1000000.00)
+('FirstNameTest', 'LastNameTest', 'pass', 'email', 1000000.00),
 ('Alex', 'Morgan', 'DemoEmp01!', 'alex.morgan@example.com', 52000.00),
 ('Jordan', 'Lee', 'DemoEmp02!', 'jordan.lee@example.com', 58000.00),
 ('Taylor', 'Nguyen', 'DemoEmp03!', 'taylor.nguyen@example.com', 61500.00),
@@ -118,7 +118,7 @@ VALUES
 (15, 14, 4, 'Easy to read and useful for measuring ingredients.'),
 (16, 15, 5, 'The mugs feel sturdy and are a good size for morning coffee.');
 
---Inventory automatically created on product, must modify instead of adding entry
+-- Inventory automatically created on product, must modify instead of adding entry
 UPDATE Inventory
 SET IN_STOCK_QUANTITY = CASE PRODUCT_ID
     WHEN 1 THEN 5
