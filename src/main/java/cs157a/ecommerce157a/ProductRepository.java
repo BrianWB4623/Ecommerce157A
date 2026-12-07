@@ -102,6 +102,22 @@ public class ProductRepository {
     );
     }   
 
+    public boolean hasUnfinishedOrderReference(Integer productId) {
+        // Checks whether a product is included in an order that is still pending or shipped.
+        Integer count = jdbc.queryForObject(
+            """
+            SELECT COUNT(*)
+            FROM OrderDetails od
+            JOIN Orders o ON o.ORDER_ID = od.ORDER_ID
+            WHERE od.PRODUCT_ID = ? AND o.ORDER_STATUS <> ?
+            """,
+            Integer.class,
+            productId,
+            OrderRepository.statusToDatabase(Status.COMPLETED)
+        );
+        return count != null && count > 0;
+    }
+
     public void update(Product product) {
         // Updates all editable fields for an existing product.
         String sql = """

@@ -2,7 +2,7 @@ USE ecommerce;
 
 INSERT INTO Customers(FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL)
 VALUES
-('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email')
+('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email@email.com')
 ('Alex', 'Morgan', '202-555-0100', 'DemoPass01!', 'alex.morgan@example.com'),
 ('Jordan', 'Lee', '202-555-0101', 'DemoPass02!', 'jordan.lee@example.com'),
 ('Taylor', 'Nguyen', '202-555-0102', 'DemoPass03!', 'taylor.nguyen@example.com'),
@@ -20,24 +20,24 @@ VALUES
 ('Emerson', 'Clark', '202-555-0114', 'DemoPass15!', 'emerson.clark@example.com'),
 ('Finley', 'Robinson', '202-555-0115', 'DemoPass16!', 'finley.robinson@example.com');
 
-INSERT INTO Shipping(ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE)
+INSERT INTO Shipping(CUSTOMER_ID, ADDRESS_1, ADDRESS_2, CITY, PROVINCE, COUNTRY, ZIP_CODE)
 VALUES
-('101 Maple Street', 'Apt 2A', 'San Jose', 'CA', 'USA', '95112'),
-('202 Oak Avenue', NULL, 'San Francisco', 'CA', 'USA', '94103'),
-('303 Pine Road', 'Unit 5', 'Los Angeles', 'CA', 'USA', '90012'),
-('404 Cedar Lane', NULL, 'San Diego', 'CA', 'USA', '92101'),
-('505 Birch Drive', 'Apt 301', 'Sacramento', 'CA', 'USA', '95814'),
-('606 Elm Street', NULL, 'Seattle', 'WA', 'USA', '98101'),
-('707 Willow Avenue', 'Unit 12', 'Portland', 'OR', 'USA', '97205'),
-('808 Ash Court', NULL, 'Las Vegas', 'NV', 'USA', '89101'),
-('909 Spruce Boulevard', 'Apt 4B', 'Phoenix', 'AZ', 'USA', '85004'),
-('110 Redwood Drive', NULL, 'Denver', 'CO', 'USA', '80203'),
-('211 Magnolia Lane', 'Unit 8', 'Austin', 'TX', 'USA', '78701'),
-('312 Cypress Road', NULL, 'Chicago', 'IL', 'USA', '60601'),
-('413 Poplar Street', 'Apt 7C', 'Boston', 'MA', 'USA', '02108'),
-('514 Walnut Avenue', NULL, 'New York', 'NY', 'USA', '10001'),
-('615 Sycamore Court', 'Unit 3', 'Atlanta', 'GA', 'USA', '30303'),
-('716 Chestnut Drive', NULL, 'Miami', 'FL', 'USA', '33130');
+(1, '101 Maple Street', 'Apt 2A', 'San Jose', 'CA', 'USA', '95112'),
+(2, '202 Oak Avenue', NULL, 'San Francisco', 'CA', 'USA', '94103'),
+(3, '303 Pine Road', 'Unit 5', 'Los Angeles', 'CA', 'USA', '90012'),
+(4, '404 Cedar Lane', NULL, 'San Diego', 'CA', 'USA', '92101'),
+(5, '505 Birch Drive', 'Apt 301', 'Sacramento', 'CA', 'USA', '95814'),
+(6, '606 Elm Street', NULL, 'Seattle', 'WA', 'USA', '98101'),
+(7, '707 Willow Avenue', 'Unit 12', 'Portland', 'OR', 'USA', '97205'),
+(8, '808 Ash Court', NULL, 'Las Vegas', 'NV', 'USA', '89101'),
+(9, '909 Spruce Boulevard', 'Apt 4B', 'Phoenix', 'AZ', 'USA', '85004'),
+(10, '110 Redwood Drive', NULL, 'Denver', 'CO', 'USA', '80203'),
+(11, '211 Magnolia Lane', 'Unit 8', 'Austin', 'TX', 'USA', '78701'),
+(12, '312 Cypress Road', NULL, 'Chicago', 'IL', 'USA', '60601'),
+(13, '413 Poplar Street', 'Apt 7C', 'Boston', 'MA', 'USA', '02108'),
+(14, '514 Walnut Avenue', NULL, 'New York', 'NY', 'USA', '10001'),
+(15, '615 Sycamore Court', 'Unit 3', 'Atlanta', 'GA', 'USA', '30303'),
+(16, '716 Chestnut Drive', NULL, 'Miami', 'FL', 'USA', '33130');
 
 INSERT INTO Employee(FIRST_NAME, LAST_NAME, PASSWORD, EMAIL, SALARY)
 VALUES

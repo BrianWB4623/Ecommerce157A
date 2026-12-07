@@ -128,7 +128,10 @@ public class ProductController {
     @ResponseBody
     public ResponseEntity<Void> deleteProduct(
         @PathVariable("id") Integer id) {
-            
+        if (repository.hasUnfinishedOrderReference(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
         int deleted = repository.deleteById(id);
 
         if (deleted == 0) {
@@ -140,6 +143,10 @@ public class ProductController {
 
     @PostMapping("/admin/products/delete")
     public String deleteAdminProduct(@RequestParam Integer productId) {
+        if (repository.hasUnfinishedOrderReference(productId)) {
+            return "redirect:/admin/products?deleteError=Product+is+used+by+an+unfinished+order";
+        }
+
         try {
             int deleted = repository.deleteById(productId);
             return deleted == 0

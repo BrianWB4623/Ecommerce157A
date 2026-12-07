@@ -41,11 +41,10 @@
     </section>
 
     <section class="checkout-layout">
-
-        <p class="form-message success" th:if="${orderMessage}" th:text="${orderMessage}"></p>
-        <p class="form-message" th:if="${stockMessage}" th:text="${stockMessage}"></p>
-
         <div class="checkout-card">
+            <p class="form-message success" th:if="${orderMessage}" th:text="${orderMessage}"></p>
+            <p class="form-message" th:if="${stockMessage}" th:text="${stockMessage}"></p>
+
             <h2>Shipping Information</h2>
 
             <form action="/checkout/place-order" method="post">
@@ -75,6 +74,14 @@
                            type="text"
                            th:value="${shippingAddress != null ? shippingAddress.address1 : ''}"
                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address2">Apartment, suite, etc.</label>
+                    <input id="address2"
+                           name="address2"
+                           type="text"
+                           th:value="${shippingAddress != null ? shippingAddress.address2 : ''}">
                 </div>
 
                 <div class="checkout-row">

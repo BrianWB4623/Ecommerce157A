@@ -62,6 +62,7 @@ public class CheckoutController {
     @Transactional
     public String placeOrder(
         @RequestParam String address,
+        @RequestParam(required = false, defaultValue = "") String address2,
         @RequestParam String city,
         @RequestParam String state,
         @RequestParam String zipCode,
@@ -95,7 +96,7 @@ public class CheckoutController {
         }
 
         shippingRepository.saveForCustomer(customerId,
-            new Shipping(null, address, null, city, state, "United States", zipCode));
+            new Shipping(null, address, address2, city, state, "United States", zipCode));
         Integer shippingId = shippingRepository.findByCustomerId(customerId)
             .orElseThrow()
             .shippingId();
@@ -123,7 +124,7 @@ public class CheckoutController {
 
         cartRepository.clear(customerId);
         model.addAttribute("orderMessage", "Order #" + orderId + " placed successfully.");
-        populateCheckoutModel(model, customerId, List.of(),
+        populateCheckoutModel(model, customerId, cartItems,
             shippingRepository.findByCustomerId(customerId).orElse(null));
         return "checkout";
     }
