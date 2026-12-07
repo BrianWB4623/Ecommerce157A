@@ -2,7 +2,7 @@ USE ecommerce;
 
 INSERT INTO Customers(FIRST_NAME, LAST_NAME, PHONE, PASSWORD, EMAIL)
 VALUES
-('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email@email.com')
+('FirstNameTest', 'LastNameTest', '111-222-3333', 'pass', 'email@email.com'),
 ('Alex', 'Morgan', '202-555-0100', 'DemoPass01!', 'alex.morgan@example.com'),
 ('Jordan', 'Lee', '202-555-0101', 'DemoPass02!', 'jordan.lee@example.com'),
 ('Taylor', 'Nguyen', '202-555-0102', 'DemoPass03!', 'taylor.nguyen@example.com'),
