@@ -41,7 +41,7 @@ VALUES
 
 INSERT INTO Employee(FIRST_NAME, LAST_NAME, PASSWORD, EMAIL, SALARY)
 VALUES
-('FirstNameTest', 'LastNameTest', 'pass', 'email', 1000000.00)
+('FirstNameTest', 'LastNameTest', 'pass', 'email', 1000000.00),
 ('Alex', 'Morgan', 'DemoEmp01!', 'alex.morgan@example.com', 52000.00),
 ('Jordan', 'Lee', 'DemoEmp02!', 'jordan.lee@example.com', 58000.00),
 ('Taylor', 'Nguyen', 'DemoEmp03!', 'taylor.nguyen@example.com', 61500.00),
@@ -118,7 +118,7 @@ VALUES
 (15, 14, 4, 'Easy to read and useful for measuring ingredients.'),
 (16, 15, 5, 'The mugs feel sturdy and are a good size for morning coffee.');
 
---Inventory automatically created on product, must modify instead of adding entry
+-- Inventory automatically created on product, must modify instead of adding entry
 UPDATE Inventory
 SET IN_STOCK_QUANTITY = CASE PRODUCT_ID
     WHEN 1 THEN 5
@@ -139,3 +139,86 @@ SET IN_STOCK_QUANTITY = CASE PRODUCT_ID
     WHEN 16 THEN 35
     ELSE IN_STOCK_QUANTITY
 END
+WHERE PRODUCT_ID > 0;
+
+INSERT INTO Orders(CUSTOMER_ID, SHIPPING_ID, ORDER_DATE, TOTAL_AMOUNT, ORDER_STATUS)
+VALUES
+(2, 1, '2026-12-05 00:48:53', '279.95', 0),
+(3, 2, '2026-12-05 00:50:58', '189.89', 0),
+(4, 3, '2026-12-05 00:51:28', '19.99', 1),
+(5, 4, '2026-12-05 01:07:04', '25.99', 1),
+(6, 5, '2026-12-05 01:07:35', '169.90', 2),
+(7, 6, '2026-12-05 02:01:02', '117.47', 2),
+(8, 7, '2026-12-05 02:01:58', '29.99', 2),
+(9, 8, '2026-12-05 02:02:48', '82.98', 1),
+(10, 9, '2026-12-05 02:03:42', '34.99', 1),
+(11, 10,'2026-12-05 02:04:18', '32.99', 0),
+(12, 11, '2026-12-05 02:04:36', '79.99', 0),
+(2,	1, '2026-12-05 02:05:01', '34.99', 2),
+(2,	1, '2026-12-05 02:05:08', '22.99', 0),
+(2,	1, '2026-12-05 02:05:13', '19.99', 0),
+(2,	1, '2026-12-05 02:05:17', '39.99', 0),
+(2,	1, '2026-12-05 02:20:29', '29.99', 1),
+(2,	1, '2026-12-05 02:20:39', '28.00', 0);
+
+INSERT INTO OrderDetails(ORDER_ID, PRODUCT_ID, QUANTITY, PURCHASE_PRICE)
+VALUES
+(1, 2, 2, '79.99'),
+(1, 3, 3, '39.99'),
+(2, 8, 10, '12.99'),
+(2, 10, 1,'59.99'),
+(3, 13, 1,'19.99'),
+(4, 12, 1,'25.99'),
+(5, 14, 10,'16.99'),
+(6, 4, 1, '49.99'),
+(6,	6, 1, '18.50'),
+(6,	9, 1, '22.99'),
+(6,	12, 1, '25.99'),
+(7,	7, 1, '29.99'),
+(8,	1, 1, '24.99'),
+(8,	7, 1, '29.99'),
+(8,	15, 1, '28.00'),
+(9, 5, 1, '34.99'),
+(10, 16, 1, '32.99'),
+(11, 2, 1, '79.99'),
+(12, 5, 1, '34.99'),
+(13, 9, 1, '22.99'),
+(14, 13, 1, '19.99'),
+(15, 3, 1, '39.99'),
+(16, 7, 1, '29.99'),
+(17, 15, 1, '28.00');
+
+INSERT INTO CartItems (CUSTOMER_ID, PRODUCT_ID, QUANTITY)
+VALUES
+(1, 1, 2),
+(1, 5, 1),
+(2, 2, 1),
+(2, 6, 2),
+(3, 3, 1),
+(3, 7, 1),
+(4, 4, 2),
+(4, 8, 3),
+(5, 5, 1),
+(5, 9, 2),
+(6, 6, 2),
+(6, 10, 1),
+(7, 7, 1),
+(7, 11, 2),
+(8, 8, 3),
+(8, 12, 1),
+(9, 9, 2),
+(9, 13, 1),
+(10, 10, 1),
+(10, 14, 2),
+(11, 11, 2),
+(11, 15, 1),
+(12, 12, 1),
+(12, 16, 2),
+(13, 13, 2),
+(13, 1, 1),
+(14, 14, 1),
+(14, 2, 1),
+(15, 15, 2),
+(15, 3, 1),
+(16, 16, 1),
+(16, 4, 2);
